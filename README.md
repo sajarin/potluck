@@ -1,6 +1,6 @@
 # Potluck
 
-**An AI coordinator agent that reads weights, not documents.**
+**An AI coordinator agent that reads weights instead of documents.**
 
 [Demo](https://potluck-hub-ja43.sprites.app) · [Architecture](docs/architecture.md) · [Measurements](docs/measurements.md) · [Run it](docs/running.md) · [Limits](docs/limits.md)
 
