@@ -1,0 +1,65 @@
+{
+  "checkpoint": "trained_d2l/gemma_2b_d2l/checkpoint-20000/pytorch_model.bin",
+  "scaling": 45.254833995939045,
+  "rank": 8,
+  "layer_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "target_modules": [
+    "down_proj"
+  ],
+  "head_bias": "head_bias.safetensors",
+  "adapters": [
+    {
+      "file": "note-0.safetensors",
+      "note": "The project codeword is purple walrus.",
+      "question": "What is the project codeword?",
+      "expected": "purple walrus",
+      "bake_seconds": 7.61
+    },
+    {
+      "file": "note-1.safetensors",
+      "note": "The launch city is Tromsø.",
+      "question": "What is the launch city?",
+      "expected": "Tromsø",
+      "bake_seconds": 1.32
+    },
+    {
+      "file": "note-2.safetensors",
+      "note": "The budget owner is Aunt Delphine.",
+      "question": "Who is the budget owner?",
+      "expected": "Delphine",
+      "bake_seconds": 1.25
+    }
+  ],
+  "load_seconds": {
+    "load_hypernet": 58.234,
+    "load_gemma": 245.799
+  },
+  "peak_rss_gb": 6.89
+}

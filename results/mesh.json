@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "transport": "node PUTs adapter to http://sprite-potluck-hub._peer.internal:8080 over Fly 6PN (WireGuard gateway sjc)",
+ "relay_running": false,
+ "hub_versions_before": {
+  "node-a": 4,
+  "node-b": 2,
+  "node-c": 2
+ },
+ "runs": [
+  {
+   "step": "edit",
+   "node_version": 5,
+   "bake_seconds": 1.328,
+   "published_by_node": true,
+   "publish_seconds": 2.917,
+   "publish_error": null,
+   "put_note_seconds": 5.2,
+   "answer": "The project codeword is amber falcon.",
+   "answer_seconds": 1.21,
+   "edit_to_answer_seconds": 6.63,
+   "edit_to_graded_seconds": 9.88,
+   "score": "2/3",
+   "hub_version": 5
+  },
+  {
+   "step": "restore",
+   "node_version": 6,
+   "bake_seconds": 1.135,
+   "published_by_node": true,
+   "publish_seconds": 2.377,
+   "publish_error": null,
+   "put_note_seconds": 3.88,
+   "answer": "purple walrus",
+   "answer_seconds": 0.71,
+   "edit_to_answer_seconds": 4.84,
+   "edit_to_graded_seconds": 7.37,
+   "score": "3/3",
+   "hub_version": 6
+  }
+ ],
+ "hub_reload_seconds": 1.7,
+ "hub_node_urls": {
+  "node-a": "",
+  "node-b": "",
+  "node-c": ""
+ }
+}

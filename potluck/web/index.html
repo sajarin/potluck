@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potluck</title>
+<style>
+  :root {
+    --paper: #f7f7f9; --card: #fcfcfd; --line: #e2e2e7; --text: #17151c; --muted: #8e8e96; --faint: #c6c6cd;
+    --ink: #2a2333; --peri: #aab6f0; --pink: #dc8fd9; --orange: #f2b36b; --tomato: #e8795e; --green: #a5d6ac;
+    --rose: #f3b3ce; --lilac: #cbc7de; --sun: #ffd76b; --good: #2f9d63; --bad: #d6544b;
+    --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: Inter, -apple-system, "Helvetica Neue", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 15px/1.5 var(--sans); }
+  main { max-width: 1500px; margin: 0 auto; padding: 20px 20px 72px; }
+  .hidden { display: none !important; }
+
+  /* The grid: thin-bordered cards, a quiet label in the corner of each. */
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .wide { grid-column: 1 / -1; }
+  .stack.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #nodes { display: contents; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; min-width: 0; }
+  .stack { display: grid; gap: 14px; min-width: 0; }
+  .label { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 16px; margin-bottom: 10px; }
+  .label small { font: 12px var(--mono); color: var(--faint); }
+  h1 { font: 800 clamp(48px, 5.2vw, 76px)/0.95 var(--serif); letter-spacing: -0.02em; margin: 2px 0 14px; }
+  .intro { padding: 4px 2px; }
+  .intro p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.5; }
+  .intro .tag { font: 700 clamp(21px, 1.9vw, 27px)/1.12 var(--serif); letter-spacing: -0.015em; margin: -4px 0 18px; }
+  .flow { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 16px; max-width: 460px; }
+  .flow li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; align-items: start; font: 13.5px/1.4 var(--sans); color: var(--muted); text-wrap: pretty; }
+  .flow li b { display: block; font: 600 14.5px/1.3 var(--sans); color: var(--ink); margin-bottom: 1px; }
+  .flow li + li::before { content: ""; position: absolute; left: 16px; top: -14px; height: 12px; border-left: 2px dotted var(--faint); }
+  .flow svg { width: 34px; height: 34px; overflow: visible; }
+  .flow svg .ink, .flow svg .stroke { stroke-width: 2; }
+  .fine { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .leader { display: flex; align-items: baseline; gap: 10px; font: 13.5px/1.9 var(--mono); font-variant-numeric: tabular-nums; }
+  .leader i { flex: 1; border-bottom: 1px solid var(--line); transform: translateY(-4px); }
+
+  /* Anything that opens carries a "+" that turns into a "−". Detail stays shut until someone asks for it. */
+  summary { list-style: none; cursor: pointer; user-select: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+  .more > summary, button.tog { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; }
+  .more > summary:hover, button.tog:hover, .fold > summary:hover { color: var(--ink); }
+  .more > summary::after, button.tog::after, .fold > summary::after, .sec > summary::after { content: "+"; font: 400 16px/1 var(--mono); color: var(--muted); }
+  .more[open] > summary::after, button.tog[aria-expanded="true"]::after, .fold[open] > summary::after, .sec[open] > summary::after { content: "\2212"; }
+  .more[open] > summary { margin-bottom: 10px; }
+  .fold > summary { margin-bottom: 0; }
+  .fold > summary > span { margin-right: auto; }
+  .fold[open] > summary { margin-bottom: 10px; }
+  .label button { padding: 3px 12px; font-size: 12.5px; }
+  .tools { display: flex; align-items: center; gap: 10px; }
+
+  /* The scene. Sizes inside it follow its own width. */
+  .scene { position: relative; aspect-ratio: 900 / 350; container-type: inline-size; }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ink { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .stroke { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .thin { stroke-width: 2; }
+  .dot { fill: var(--ink); }
+  .facet { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; opacity: .45; }
+  .place rect { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
+  .place text { font: 600 11px var(--mono); fill: var(--ink); text-anchor: middle; }
+  .now { position: absolute; left: 3.5%; top: 5%; width: 31%; }
+  .now-k { font: 1.25cqw var(--mono); color: var(--muted); text-transform: lowercase; }
+  .now-t { font: 800 3.5cqw/1.05 var(--serif); letter-spacing: -0.015em; margin: .5cqw 0 .7cqw; }
+  .now-s { font-size: 1.5cqw; line-height: 1.4; color: #55525e; }
+  .bubble { position: absolute; background: #fff; border: 2px solid var(--ink); padding: .9cqw 1.3cqw; font-size: 1.5cqw; line-height: 1.35;
+            border-radius: 2.2cqw 2.6cqw 2.4cqw 2.8cqw / 2.6cqw 2.2cqw 2.8cqw 2.4cqw; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .bubble::after { content: ""; position: absolute; width: 1.3cqw; height: 1.3cqw; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; }
+  .bubble.host { left: 57.5%; width: 28.5%; bottom: 77.5%; -webkit-line-clamp: 3; }
+  .bubble.host::after { right: 2.2cqw; bottom: -.82cqw; transform: rotate(45deg); }
+  .bubble.gem { left: 36%; width: 34%; bottom: 48.5%; background: #f4f2fb; -webkit-line-clamp: 4; }
+  .bubble.gem::after { right: -.82cqw; bottom: 1.6cqw; transform: rotate(-45deg); background: #f4f2fb; }
+  /* The plan's food notes, drawn as food on the front of the table. */
+  /* Once the plan is done the covered dishes clear away and only the food is left on the table. */
+  #dishes, #places, .plate { transition: opacity .4s ease-out; }
+  .served #dishes, .served #places, .served .plate { opacity: 0; pointer-events: none; }
+  #foods { opacity: 0; pointer-events: none; transition: opacity .4s ease-out .15s; }
+  .served #foods { opacity: 1; pointer-events: auto; }
+  .served #foods.stale { opacity: .35; }
+  .food { cursor: pointer; outline: none; }
+  .food .lift { transition: transform .22s cubic-bezier(.2, .9, .3, 1.3); }
+  .food:hover .lift, .food:focus-visible .lift, .food.on .lift { transform: translateY(-7px); }
+  .food .glow { fill: var(--sun); opacity: 0; transition: opacity .2s; }
+  .food.on .glow, .food:focus-visible .glow { opacity: .7; }
+  .bubble.pop { animation: pop .22s cubic-bezier(.2, .9, .3, 1.3); }
+  @keyframes pop { from { transform: scale(.92); opacity: .4; } }
+
+  .dish .lid { transition: transform .3s cubic-bezier(.2, .8, .2, 1.25); transform-box: fill-box; transform-origin: 100% 100%; }
+  .dish .glow { fill: var(--sun); opacity: 0; transition: opacity .2s ease-out; }
+  .dish .food { opacity: 0; transition: opacity .15s; }
+  .dish.tasted .lid { transform: translate(1px, -3px) rotate(9deg); }
+  .dish.tasted .food, .dish.active .food { opacity: 1; }
+  .dish.active .lid { transform: translate(7px, -17px) rotate(26deg); }
+  .dish.active .glow { opacity: .6; }
+  .dish.off { opacity: .28; }
+  .dish.arrive { animation: arrive .75s cubic-bezier(.2, .9, .3, 1.25) both; }
+  @keyframes arrive { from { transform: translateY(-80px) scale(.6); opacity: 0; } }
+  .gemma .happy, .gemma .heart { opacity: 0; }
+  .tasting .gemma .happy, .tasting .gemma .heart { opacity: 1; }
+  .tasting .gemma .idle { opacity: 0; }
+  .tasting .gemma .heart { animation: float 1.1s ease-out infinite; }
+  @keyframes float { from { transform: translateY(4px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-8px); opacity: 0; } }
+  .pencil { transform-box: fill-box; transform-origin: 0% 100%; }
+  .thinking .pencil { animation: scribble .35s ease-in-out infinite alternate; }
+  @keyframes scribble { from { transform: rotate(-7deg); } to { transform: rotate(9deg) translateX(2px); } }
+
+  /* Forms */
+  textarea, input, select { font: inherit; color: var(--text); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  textarea { display: block; width: 100%; padding: 9px 11px; resize: vertical; line-height: 1.45; }
+  textarea:focus, input:focus, select:focus, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  button { font: 600 14.5px var(--sans); color: #fff; background: var(--ink); border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: transform .12s ease-out, opacity .15s; }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  .status, .timer { font: 12.5px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .status.run { color: var(--ink); }
+  .planner { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  .planner .status { flex: 1; min-width: 0; }
+  #plan-go { padding: 11px 26px; font-size: 16px; }
+  #goal { margin-top: 10px; min-height: 96px; font-size: 14px; }
+
+  /* Households */
+  .node { transition: opacity .2s ease-out, border-color .2s ease-out; }
+  .node.off .who, .node.off .facts { opacity: .45; }
+  .node.busy { border-color: var(--ink); }
+  .who { display: flex; align-items: center; gap: 6px; margin: -4px 0 6px; }
+  .who svg { width: 46%; max-width: 170px; flex: none; overflow: visible; }
+  .who h2 { font: 800 30px/1 var(--serif); letter-spacing: -0.01em; margin: 0; text-transform: capitalize; }
+  .node.busy .who svg { animation: bob .5s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(-5px) rotate(-2deg); } }
+  /* Facts: one row per note line, in full, each with a small drawing of what it is about. */
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .fact { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); }
+  .fact svg { width: 30px; height: 30px; flex: none; overflow: visible; }
+  .fact svg .ink, .fact svg .stroke { stroke-width: 1.8; }
+  .fact-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.45; padding: 3px 6px; margin: 0 -6px; border-radius: 6px; outline: 0; overflow-wrap: anywhere; cursor: text; }
+  .fact-text:hover { background: #f1f1f4; }
+  .fact-text:focus { background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+  /* Cards in one row share a bottom edge; the Add fact / Bake row sits on it and shows only while the note is open. */
+  .node, .tall { align-self: stretch; }
+  .node { display: flex; flex-direction: column; }
+  .node .row { border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+  .node .more:not([open]) + .row { display: none; }
+  .node .timer { flex: 1; text-align: right; }
+  .switch { position: relative; width: 38px; height: 22px; border-radius: 11px; background: var(--faint); border: 0; padding: 0; transition: background .18s ease-out; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .18s ease-out; }
+  .switch[aria-checked="true"] { background: var(--ink); }
+  .switch[aria-checked="true"]::after { transform: translateX(16px); }
+
+  /* Scoreboard */
+  .big { font: 800 84px/0.95 var(--serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+  .marks { font: 600 15px var(--mono); letter-spacing: .12em; color: var(--good); min-height: 22px; word-break: break-all; }
+  .marks .bad { color: var(--bad); }
+  .sub { font-size: 12.5px; color: var(--muted); min-height: 19px; margin: 8px 0 4px; }
+
+  /* Plan and questions */
+  .plan { transition: opacity .2s ease-out; }
+  .plan.stale { opacity: .4; }
+  .sec { border-top: 1px solid var(--line); }
+  .sec:first-child { border-top: 0; }
+  .sec > summary { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; }
+  .sec > summary b { font: 800 21px/1.15 var(--serif); margin-right: auto; }
+  .sec > summary small { font: 12px var(--mono); color: var(--faint); }
+  .sec[open] { padding-bottom: 10px; }
+  /* The plan's timeline as a week view: one column per day, each step a block placed by its time. */
+  .cal { --hour: 46px; display: grid; grid-template-columns: 46px repeat(var(--days), minmax(0, 1fr)); margin: 2px 0 4px; }
+  .cal-day { font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 0 8px 6px; border-bottom: 1px solid var(--line); }
+  .cal-all { display: grid; gap: 4px; align-content: start; padding: 5px 4px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cal-hours { position: relative; }
+  .cal-hours span { position: absolute; right: 8px; transform: translateY(-50%); font: 10.5px var(--mono); color: var(--faint); white-space: nowrap; }
+  .cal-col { position: relative; border-left: 1px solid var(--line); background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+  .ev { display: flex; gap: 6px; align-items: flex-start; text-align: left; padding: 4px 7px 4px 5px; border-radius: 9px; border: 1.5px solid var(--ink); font: 500 12.5px/1.25 var(--sans); color: var(--ink); overflow: hidden; min-width: 0; }
+  .cal-col .ev { position: absolute; }
+  .ev svg { width: 20px; height: 20px; flex: none; overflow: visible; }
+  .ev svg .ink, .ev svg .stroke { stroke-width: 2; }
+  .ev span { min-width: 0; }
+  .ev i { display: block; font: normal 10.5px var(--mono); color: #4b4757; }
+  .ev b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; }
+  .ev.short { align-items: center; padding-top: 1px; padding-bottom: 1px; }
+  .ev.short svg { width: 15px; height: 15px; }
+  .ev.short i { display: none; }
+  .ev.short b, .ev.mid b { -webkit-line-clamp: 1; }
+  .ev.tall b { -webkit-line-clamp: 4; }
+  .ev:hover { filter: brightness(1.04); }
+  .ev[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 1; }
+  .cal-note { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; line-height: 1.45; }
+  .cal-note svg:first-child { width: 26px; height: 26px; flex: none; overflow: visible; }
+  .cal-note b { font: 600 12px var(--mono); display: block; margin-bottom: 2px; }
+  .cal-note .face { width: 24px; height: 24px; }
+  .plan ul { margin: 0; padding-left: 18px; columns: 320px 3; column-gap: 36px; }
+  .plan li { margin: 5px 0; break-inside: avoid; }
+  .plan p { margin: 6px 0; }
+  .trace { max-height: 560px; overflow: auto; display: grid; gap: 12px; padding-right: 4px; }
+  .qa { display: grid; gap: 4px; }
+  .qa .who-line { display: flex; align-items: center; gap: 6px; font: 11.5px var(--mono); color: var(--muted); }
+  .qa .q, .qa .a { padding: 6px 12px; border-radius: 16px; max-width: 88%; font-size: 14px; line-height: 1.4; }
+  .qa .q { background: #fdf1df; justify-self: start; border-bottom-left-radius: 5px; }
+  .qa .a { background: #eceaf6; justify-self: end; border-bottom-right-radius: 5px; }
+
+  /* Exam, ask, log */
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th:nth-child(1) { width: 66px; } th:nth-child(2) { width: 31%; } th.exp { width: 13%; } th:last-child { width: 30px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  th { font: 11.5px var(--mono); color: var(--muted); font-weight: 400; }
+  td.mark { width: 30px; font-weight: 700; font-size: 17px; text-align: center; padding-right: 0; }
+  td.mark.good { color: var(--good); } td.mark.bad { color: var(--bad); }
+  td.answer.stale { color: var(--muted); }
+  td input, td select { width: 100%; background: transparent; border-color: transparent; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+  td input:hover, td select:hover { border-color: var(--line); }
+  .secs { color: var(--muted); font: 11.5px var(--mono); white-space: nowrap; }
+  .ask { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ask input, .ask select, .gate input { padding: 8px 12px; border-radius: 999px; }
+  .ask input { flex: 1; min-width: 150px; }
+  .reply { margin-top: 10px; font-size: 14px; }
+  .reply:empty { display: none; }
+  .log { font: 12px/1.65 var(--mono); color: var(--muted); max-height: 190px; overflow: auto; }
+  .log b { color: var(--text); font-weight: 600; }
+  .gate { max-width: 420px; margin: 20vh auto 0; display: flex; gap: 10px; }
+  .gate input { flex: 1; }
+  .warn { color: var(--bad); font-size: 13px; }
+
+  /* Faces: wherever a household would be a word in a list, its creature's face stands in. */
+  #faces .prop, #faces .shade { display: none; }
+  .face { display: block; width: 32px; height: 32px; flex: none; border-radius: 50%; }
+  .qa .face { width: 22px; height: 22px; }
+  .ask .face { width: 38px; height: 38px; }
+  .pick { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .pick::after { content: ""; width: 5px; height: 5px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  .pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+  .pick:focus-within .face { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s3 { grid-column: span 2; } }
+  @media (max-width: 700px) { .grid { grid-template-columns: minmax(0, 1fr); } .s2, .s3 { grid-column: span 1; } th.exp, td.exp { display: none; } .stack.wide { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- Shared drawing filters: a slow wobble that makes outlines look inked by hand, and a speckle for shading. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wobble" x="-6%" y="-12%" width="112%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="4" result="t">
+        <animate attributeName="seed" values="4;9;15" dur="1.2s" calcMode="discrete" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="8" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.6 0 0 0 -1.4" result="specks"/>
+      <feComposite in="SourceGraphic" in2="specks" operator="in"/>
+    </filter>
+    <radialGradient id="shade"><stop offset="0" stop-color="#43327e" stop-opacity=".62"/><stop offset="1" stop-color="#43327e" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+<!-- Each household's face is drawn here once and reused wherever that household is named. -->
+<svg id="faces" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+<main>
+  <form class="gate hidden" id="gate">
+    <input id="gate-key" type="password" placeholder="Deployment key" autocomplete="off" aria-label="Deployment key">
+    <button>Open</button>
+  </form>
+
+  <div id="app" class="hidden">
+    <div class="grid">
+      <div class="intro">
+        <h1>Potluck</h1>
+        <p class="tag">An AI coordinator agent that reads weights, not documents.</p>
+        <ol class="flow" aria-label="How it works">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ink" fill="#fff" d="M7,3 H21 L26,8 V29 H7 Z"/><path class="stroke" d="M11,13 h11 M11,18 h11 M11,23 h7"/></svg><span><b>Each household writes a note</b>on its own Sprite. It never leaves.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ink" fill="#cbc7de" d="M6,23 C6,9 26,9 26,23 Z"/><circle class="ink" cx="16" cy="9.5" r="2.2" fill="#fff"/><ellipse class="ink" cx="16" cy="24" rx="14" ry="3" fill="#fff"/></svg><span><b>Every fact becomes weights</b>Doc-to-LoRA bakes it into a 9.6 MB adapter in 1.5 s.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ink" fill="#c9bdf3" d="M4,13 L10,4 H22 L28,13 L24,29 H8 Z"/><path class="facet" d="M4,13 H28 M13,4 L14,13 M19,4 L18,13"/><circle class="dot" cx="12.5" cy="19" r="1.5"/><circle class="dot" cx="19.5" cy="19" r="1.5"/></svg><span><b>Gemma loads the adapters</b>and answers Claude's questions, like when Sam's flight lands, without looking at the notes.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ink" fill="#f2b36b" d="M7,30 C5,14 8,3 16,3 C24,3 27,14 25,30 Z"/><circle class="dot" cx="12.5" cy="11" r="1.5"/><circle class="dot" cx="19.5" cy="11" r="1.5"/><path class="ink" fill="#dc8fd9" d="M16,19 l-5,-3 v6 z M16,19 l5,-3 v6 z"/></svg><span><b>Claude asks, then plans</b>The coordinator agent asks who arrives when, who can't eat what and who cooks which dish, then creates the schedule for game day on Thanksgiving.</span></li>
+        </ol>
+      </div>
+
+      <article class="card s3">
+        <div class="label"><span>The table</span><small>hub Sprite</small></div>
+        <div class="scene" id="scene">
+          <svg viewBox="0 0 900 350" role="img" aria-label="A long table of covered dishes. Gemma sits behind it and Claude, the host, stands at the end with a clipboard.">
+            <defs>
+              <clipPath id="clip-gemma"><use href="#gemma-body"/></clipPath>
+              <clipPath id="clip-host"><use href="#host-body"/></clipPath>
+              <clipPath id="clip-table"><use href="#table-top"/></clipPath>
+            </defs>
+            <g filter="url(#wobble)">
+              <g class="gemma" transform="translate(688,166) scale(1.3)">
+                <path class="stroke" d="M-52,38 L-50,-20"/>
+                <path class="stroke thin" d="M-57,-20 L-57,-36 M-50,-20 L-50,-38 M-43,-20 L-43,-36 M-57,-20 L-43,-20"/>
+                <path class="stroke" d="M52,38 L50,-16"/>
+                <ellipse class="ink" cx="50" cy="-27" rx="7" ry="10.5" fill="#fff"/>
+                <path id="gemma-body" class="ink" fill="#c9bdf3" d="M-38,-6 L-20,-40 L20,-40 L38,-6 L27,42 L-27,42 Z"/>
+                <g clip-path="url(#clip-gemma)"><ellipse cx="30" cy="26" rx="40" ry="46" fill="url(#shade)" filter="url(#grain)"/></g>
+                <path class="ink thin" fill="#fff" d="M-31,-62 l2.6,6.4 l6.4,2.6 l-6.4,2.6 l-2.6,6.4 l-2.6,-6.4 l-6.4,-2.6 l6.4,-2.6 z"/>
+                <path class="facet" d="M-38,-6 L38,-6 M-20,-40 L-12,-6 M20,-40 L12,-6 M0,-40 L0,-6"/>
+                <g class="idle"><circle class="dot" cx="-12" cy="10" r="2.9"/><circle class="dot" cx="12" cy="10" r="2.9"/><path class="stroke thin" d="M-5,23 q5,3 10,0"/></g>
+                <g class="happy"><path class="stroke" d="M-18,12 q6,-7 12,0 M6,12 q6,-7 12,0"/><ellipse class="dot" cx="0" cy="24" rx="5.5" ry="4.5"/></g>
+                <path class="heart ink thin" fill="#e86aa6" d="M38,-56 c-4,-7 -13,-2 -9,5 l9,9 l9,-9 c4,-7 -5,-12 -9,-5z"/>
+              </g>
+              <g class="host" transform="translate(826,146) scale(1.1)">
+                <path class="stroke" d="M-5,-69 q-3,-12 6,-15 M3,-70 q4,-9 13,-6"/>
+                <path id="host-body" class="ink" fill="#f2b36b" d="M-32,72 C-40,10 -36,-66 0,-70 C36,-66 40,10 32,72 Z"/>
+                <g clip-path="url(#clip-host)"><ellipse cx="30" cy="20" rx="36" ry="70" fill="url(#shade)" filter="url(#grain)"/></g>
+                <circle cx="-20" cy="-33" r="4.5" fill="#ee8f8f" opacity=".55"/><circle cx="20" cy="-33" r="4.5" fill="#ee8f8f" opacity=".55"/>
+                <circle class="dot" cx="-11" cy="-42" r="2.9"/><circle class="dot" cx="11" cy="-42" r="2.9"/>
+                <path class="stroke thin" d="M-6,-31 q6,5 12,0"/>
+                <path class="ink thin" fill="#fff" d="M-21,2 L21,2 L27,72 L-27,72 Z"/>
+                <path class="stroke thin" d="M-21,2 L-13,-12 M21,2 L13,-12"/>
+                <path class="ink thin" fill="#dc8fd9" d="M0,-14 l-12,-7 v14 z M0,-14 l12,-7 v14 z"/>
+                <g transform="translate(-36,20) rotate(-8)">
+                  <rect class="ink" x="-18" y="-24" width="36" height="46" rx="4" fill="#fff"/>
+                  <rect class="ink thin" x="-8" y="-29" width="16" height="8" rx="3" fill="#c6c6cd"/>
+                  <path class="stroke thin" d="M-10,-10 h20 M-10,0 h20 M-10,10 h12"/>
+                </g>
+                <g class="pencil" transform="translate(-30,30)"><path d="M0,0 L15,-20" stroke="#2a2333" stroke-width="8" stroke-linecap="round"/><path d="M0,0 L15,-20" stroke="#ffd76b" stroke-width="4.5" stroke-linecap="round"/></g>
+              </g>
+              <path id="table-top" class="ink" fill="#dc8fd9" d="M30,232 C60,206 240,204 450,204 C660,204 840,206 870,232 C892,262 872,318 826,324 C600,334 260,334 78,326 C30,318 10,262 30,232 Z"/>
+              <g clip-path="url(#clip-table)"><ellipse cx="690" cy="330" rx="300" ry="64" fill="url(#shade)" filter="url(#grain)"/></g>
+            </g>
+            <g class="plate" filter="url(#wobble)"><ellipse class="ink" cx="688" cy="268" rx="34" ry="10" fill="#fff"/><ellipse class="stroke thin" cx="688" cy="267" rx="22" ry="5.5" opacity=".35"/></g>
+            <g id="places"></g>
+            <g id="dishes" filter="url(#wobble)"></g>
+            <g id="foods" filter="url(#wobble)" aria-label="Food notes from the plan"></g>
+          </svg>
+          <div class="now"><div class="now-k" id="now-k">on the table</div><div class="now-t" id="now-t">No dishes yet</div><div class="now-s" id="now-s"></div></div>
+          <div class="bubble host" id="say-host">Ready when you are.</div>
+          <div class="bubble gem hidden" id="say-gem"></div>
+        </div>
+        <p class="warn hidden" id="no-nodes">No household has baked yet.</p>
+        <form id="plan-form">
+          <div class="planner">
+            <button id="plan-go">Plan</button>
+            <span class="status" id="plan-status" aria-live="polite"></span>
+            <button type="button" class="tog" id="goal-tog" aria-expanded="false" aria-controls="goal">Goal</button>
+          </div>
+          <textarea id="goal" class="hidden" maxlength="600" aria-label="What to plan"></textarea>
+        </form>
+      </article>
+
+      <article class="card wide">
+        <div class="label"><span>The plan</span><span class="tools"><small id="plan-meta"></small><button id="plan-all" type="button" class="quiet hidden">Open all</button></span></div>
+        <div class="plan" id="plan"><p class="fine">No plan yet.</p></div>
+      </article>
+
+      <div id="nodes"></div>
+
+      <article class="card tall">
+        <div class="label"><span>Scoreboard</span></div>
+        <div class="big" id="score" aria-live="polite">–</div>
+        <div class="marks" id="marks"></div>
+        <div class="sub" id="score-sub">waiting for the hub</div>
+        <div class="leader"><span>Without dishes</span><i></i><span id="sb-plain">–</span></div>
+        <details class="more" style="margin-top: 10px">
+          <summary>Details</summary>
+          <div class="leader"><span>Households on</span><i></i><span id="sb-on">–</span></div>
+          <div class="leader"><span>Dishes</span><i></i><span id="sb-dishes">–</span></div>
+          <div class="leader"><span>Graded in</span><i></i><span id="exam-secs">–</span></div>
+        </details>
+      </article>
+
+      <div class="stack wide">
+        <article class="card">
+          <div class="label"><span>Ask the table</span></div>
+          <form class="ask" id="ask">
+            <select id="ask-node" aria-label="Whose dishes to ask"></select>
+            <input id="ask-q" maxlength="300" placeholder="Who can't eat what?" aria-label="Question">
+            <button>Ask</button>
+          </form>
+          <div class="reply" id="reply"></div>
+        </article>
+        <details class="card fold">
+          <summary class="label"><span>What Claude saw</span><small id="trace-sum"></small></summary>
+          <div class="trace" id="trace" aria-label="What Claude saw"><p class="fine">Nothing asked yet.</p></div>
+        </details>
+        <details class="card fold">
+          <summary class="label"><span>Exam</span><small id="exam-sum"></small></summary>
+          <table>
+            <thead><tr><th>who</th><th>question</th><th class="exp">expected</th><th>answer</th><th></th></tr></thead>
+            <tbody id="exam"></tbody>
+          </table>
+          <div class="row"><span></span><button id="add-row" type="button" class="quiet">Add question</button></div>
+        </details>
+        <details class="card fold">
+          <summary class="label"><span>Log</span><small id="log-sum"></small></summary>
+          <div class="log" id="log"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  let key = params.get("key") || sessionStorage.getItem("potluck-key") || "";
+  // Optional "node-a@http://localhost:8101,node-b@..." when nodes are reached through local port forwards.
+  const nodeUrls = Object.fromEntries((params.get("nodes") || "").split(",").filter(Boolean).map(p => p.split("@")));
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = s => s == null ? "" : `${Number(s).toFixed(s < 10 ? 2 : 1)} s`;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs, ...kids) => { const e = document.createElementNS(NS, tag); for (const name in attrs) e.setAttribute(name, attrs[name]); e.append(...kids); return e; };
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("animate").forEach(a => a.remove());
+
+  async function call(base, path, method = "GET", body) {
+    const headers = { "X-Potluck-Key": key };
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    // A request that never returns must not hold the page up: the forwards to the Sprites drop one now and then.
+    const signal = AbortSignal.timeout(method === "GET" ? 15000 : 90000);
+    let response;
+    try { response = await fetch(base + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal }); }
+    catch (error) { throw error.name === "TimeoutError" ? new Error("no reply yet; trying again") : error; }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(data.error || `HTTP ${response.status}`), { status: response.status });
+    return data;
+  }
+  const hub = (path, method, body) => call("", path, method, body);
+
+  let askPick = null;
+  let state = null, scoredRevision = -1, scoring = false, baseline = null, baselineExam = "", learnStarted = 0;
+  let lastScore = null;
+  let draftRows = [];  // exam rows being typed that are not complete enough to save yet
+  const cards = new Map();
+
+  // ---- Drawings -----------------------------------------------------------------------------------------
+
+  const TINT = { maya: "#aab6f0", sam: "#a5d6ac", delphine: "#f3b3ce" };
+  const tintOf = name => TINT[name] || "#cbc7de";
+  const BODY = "M-30,42 C-38,6 -31,-38 0,-40 C31,-38 38,6 30,42 Z";
+  const shadeOf = id => `<g class="shade" clip-path="url(#clip-${id})"><ellipse cx="26" cy="20" rx="34" ry="46" fill="url(#shade)" filter="url(#grain)"/></g>`;
+  const eyes = y => `<circle class="dot" cx="-11" cy="${y}" r="2.8"/><circle class="dot" cx="11" cy="${y}" r="2.8"/>`;
+  // Each household is drawn as its own creature, with the thing its note is about beside it.
+  const CREATURES = {
+    maya: id => `
+      <path class="ink" fill="#aab6f0" d="M-27,-24 L-23,-52 L-6,-36 Z M27,-24 L23,-52 L6,-36 Z"/>
+      <path id="body-${id}" class="ink" fill="#aab6f0" d="${BODY}"/>${shadeOf(id)}
+      <ellipse cx="0" cy="24" rx="14" ry="15" fill="#fff" opacity=".55"/>
+      ${eyes(-13)}<path class="dot" d="M-3,-5 h6 l-3,4 z"/>
+      <path class="stroke thin" d="M0,-1 q-4,5 -8,2 M0,-1 q4,5 8,2 M-34,-8 l-12,-3 M-34,-1 l-12,2 M34,-8 l12,-3 M34,-1 l12,2"/>
+      <g class="prop" transform="translate(66,24)">
+        <path class="ink" fill="#7f93e6" d="M-24,9 L-24,-8 Q-24,-15 -16,-15 L8,-15 L21,-4 Q26,-2 26,5 L26,9 Z"/>
+        <path class="ink thin" fill="#fff" d="M-18,-10 h11 v8 h-11 z M-2,-10 h8 l9,8 h-17 z"/>
+        <circle class="dot" cx="-13" cy="10" r="6"/><circle class="dot" cx="15" cy="10" r="6"/><circle cx="-13" cy="10" r="2" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#fff"/>
+      </g>`,
+    sam: id => `
+      <circle class="ink" cx="-21" cy="-36" r="9" fill="#ebd0a8"/><circle class="ink" cx="21" cy="-36" r="9" fill="#ebd0a8"/>
+      <path id="body-${id}" class="ink" fill="#ebd0a8" d="M-31,42 C-39,4 -32,-42 0,-44 C32,-42 39,4 31,42 Z"/>
+      <g clip-path="url(#clip-${id})"><rect x="-46" y="7" width="92" height="46" fill="#9bd0a6"/></g>${shadeOf(id)}
+      <path class="stroke" d="M-35,8 Q0,17 35,8"/><path class="stroke thin" d="M-7,12 L0,28 L7,12"/>
+      <circle class="dot" cx="0" cy="34" r="1.8"/>
+      <path class="ink" fill="#e8795e" d="M-21,-17 C-25,15 25,15 21,-17 C12,-8 -12,-8 -21,-17 Z"/>
+      ${eyes(-25)}<ellipse class="dot" cx="0" cy="-15" rx="4.5" ry="3.2"/>
+      <g class="prop" transform="translate(62,-30)">
+        <path class="stroke thin" stroke-dasharray="2 6" d="M-22,12 q-10,10 -24,8"/>
+        <path class="ink" fill="#fff" d="M-18,3 L22,-12 L5,15 L1,5 Z"/><path class="stroke thin" d="M1,5 L22,-12"/>
+      </g>`,
+    delphine: id => `
+      <ellipse class="ink" cx="-13" cy="-58" rx="8" ry="22" transform="rotate(-10 -13 -58)" fill="#f3b3ce"/>
+      <ellipse class="ink" cx="13" cy="-58" rx="8" ry="22" transform="rotate(12 13 -58)" fill="#f3b3ce"/>
+      <ellipse cx="-13" cy="-57" rx="3.2" ry="13" transform="rotate(-10 -13 -58)" fill="#e88bb5"/><ellipse cx="13" cy="-57" rx="3.2" ry="13" transform="rotate(12 13 -58)" fill="#e88bb5"/>
+      <path id="body-${id}" class="ink" fill="#f3b3ce" d="${BODY}"/>${shadeOf(id)}
+      <g clip-path="url(#clip-${id})"><path class="ink thin" fill="#fff" d="M-17,8 L17,8 L24,46 L-24,46 Z"/><path class="stroke thin" d="M-8,22 h16 v9 q-8,5 -16,0 z"/></g>
+      <path class="stroke thin" d="M-17,8 L-11,-3 M17,8 L11,-3"/>
+      <circle cx="-11" cy="-15" r="7.5" fill="#fff" opacity=".6"/><circle cx="11" cy="-15" r="7.5" fill="#fff" opacity=".6"/>
+      <path class="stroke thin" d="M-18.5,-15 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0 M3.5,-15 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0 M-3.5,-15 h7"/>
+      <circle class="dot" cx="-11" cy="-15" r="2.3"/><circle class="dot" cx="11" cy="-15" r="2.3"/>
+      <path class="stroke thin" d="M-4,-2 q4,4 8,0"/>
+      <g class="prop" transform="translate(66,26)">
+        <path class="stroke thin" d="M-9,-24 q-4,-5 0,-10 M0,-25 q-4,-5 0,-11 M9,-24 q-4,-5 0,-10"/>
+        <path class="ink" fill="#f2b36b" d="M-20,0 C-18,-21 18,-21 20,0 Z"/>
+        <path class="stroke thin" d="M-9,-9 l4,4 M0,-12 v6 M9,-9 l-4,4"/>
+        <ellipse class="ink" cx="0" cy="2" rx="26" ry="6" fill="#fff"/>
+      </g>`,
+    other: id => `<path id="body-${id}" class="ink" fill="#cbc7de" d="${BODY}"/>${shadeOf(id)}${eyes(-13)}<path class="stroke thin" d="M-5,0 q5,4 10,0"/>`,
+  };
+
+  function creature(name) {
+    const id = name.replace(/\W/g, "") || "x";
+    const holder = el("div");
+    holder.innerHTML = `<svg viewBox="-56 -84 160 132" aria-hidden="true"><defs><clipPath id="clip-${id}"><use href="#body-${id}"/></clipPath></defs><g filter="url(#wobble)">${(CREATURES[name] || CREATURES.other)(id)}</g></svg>`;
+    return holder.firstChild;
+  }
+
+  // A household's face, cut from its creature. Drawn once per household, then reused.
+  const FACE_BOX = { maya: "-40 -56 80 80", sam: "-42 -50 84 84", delphine: "-42 -70 84 84" };
+  function face(name) {
+    const key = name ? "f" + (name.replace(/\W/g, "") || "x") : "everyone";
+    if (!document.getElementById(`face-${key}`)) {
+      const drawing = name
+        ? `<defs><clipPath id="clip-${key}"><use href="#body-${key}"/></clipPath></defs>${(CREATURES[name] || CREATURES.other)(key)}`
+        : `<circle class="ink" cx="-17" cy="8" r="19" fill="${TINT.maya}"/><circle class="ink" cx="17" cy="8" r="19" fill="${TINT.sam}"/><circle class="ink" cx="0" cy="-10" r="19" fill="${TINT.delphine}"/>${eyes(-13)}<path class="stroke thin" d="M-5,-4 q5,4 10,0"/>`;
+      const holder = el("div");
+      holder.innerHTML = `<svg><symbol id="face-${key}" viewBox="${name ? FACE_BOX[name] || "-40 -50 80 80" : "-40 -34 80 80"}">${drawing}</symbol></svg>`;
+      $("faces").append(holder.firstChild.firstChild);
+    }
+    const icon = svg("svg", { class: "face", "aria-hidden": "true" }, svg("use", { href: `#face-${key}` }));
+    icon.style.background = name ? tintOf(name) + "40" : "#ececf1";
+    return icon;
+  }
+
+  // A household is picked by its face. The real <select> lies invisible on top, so the native menu and the keyboard still work.
+  function facePick(select) {
+    const pick = el("label", "pick");
+    pick.show = () => {
+      if (pick.dataset.shown === select.value) return;
+      pick.dataset.shown = select.value;
+      pick.firstChild.replaceWith(face(select.value));
+      pick.title = select.value ? cap(select.value) : "Everyone on";
+    };
+    select.replaceWith(pick);
+    pick.append(el("span"), select);
+    select.addEventListener("change", pick.show);
+    return pick;
+  }
+
+  // A small drawing of what a fact is about, chosen by the words in it. Anything else gets a covered dish.
+  const FACT_ICONS = [
+    [/allerg|celiac|diabetic|vegetarian|hates|(cannot|can't|does not|doesn't) eat/i,
+      `<path class="ink" fill="#ffd76b" d="M16,4 L29,27 H3 Z"/><path class="stroke" d="M16,12 v8"/><circle class="dot" cx="16" cy="23.5" r="1.4"/>`],
+    [/\bpies?\b|bakery|dessert/i,
+      `<path class="stroke" d="M11,6 q-2,-2 0,-4 M16,5 q-2,-2 0,-4 M21,6 q-2,-2 0,-4"/><path class="ink" fill="#f2b36b" d="M5,21 C6,8 26,8 27,21 Z"/><path class="stroke" d="M11,15 l2,2 M16,13 v3 M21,15 l-2,2"/><ellipse class="ink" cx="16" cy="22" rx="14" ry="3.5" fill="#fff"/>`],
+    [/oven|turkey/i,
+      `<rect class="ink" x="5" y="4" width="22" height="24" rx="3" fill="#f2b36b"/><rect class="ink" x="9" y="13" width="14" height="10" rx="2" fill="#fff"/><circle class="dot" cx="10" cy="8.5" r="1.3"/><circle class="dot" cx="16" cy="8.5" r="1.3"/><circle class="dot" cx="22" cy="8.5" r="1.3"/>`],
+    [/beard|jacket|\bwear/i,
+      `<path class="ink" fill="#a5d6ac" d="M4,29 C4,19 28,19 28,29 Z"/><circle class="ink" cx="16" cy="11" r="7" fill="#ebd0a8"/><path class="ink" fill="#e8795e" d="M10,12 C10,21 22,21 22,12 C19,15 13,15 10,12 Z"/>`],
+    [/sleep|bedtime|\bnap/i,
+      `<path class="ink" fill="#ffd76b" d="M20,4 A12,12 0 1,0 28,20 A10,10 0 0,1 20,4 Z"/><path class="stroke" d="M24,6 h5 l-5,5 h5"/>`],
+    [/\bcar\b|minivan|\bdriv|\bride\b/i,
+      `<path class="ink" fill="#aab6f0" d="M3,22 V16 Q3,11 8,11 H18 L25,16 Q29,17 29,20 V22 Z"/><path class="ink" fill="#fff" d="M8,14 h4.5 v3.5 h-4.5 z M15,14 h2.5 l4.5,3.5 h-7 z"/><circle class="dot" cx="9.5" cy="23" r="3.2"/><circle class="dot" cx="22.5" cy="23" r="3.2"/>`],
+    [/flight|flying|\bfly|airport/i,
+      `<path class="stroke" stroke-dasharray="1.5 3.5" d="M3,27 q5,1 9,-4"/><path class="ink" fill="#fff" d="M4,14 L29,4 L19,26 L15,17 Z"/><path class="stroke" d="M15,17 L29,4"/>`],
+    [/bring|salad|stuffing|sausage|casserole|\bdish\b/i,
+      `<path class="stroke" d="M11,9 q-2,-2 0,-5 M16,10 q-2,-3 0,-6 M21,9 q-2,-2 0,-5"/><path class="ink" fill="#a5d6ac" d="M4,14 H28 C28,23 23,28 16,28 C9,28 4,23 4,14 Z"/>`],
+    [/host|\bhouse\b|arriv|\blane\b|street/i,
+      `<path class="ink" fill="#f3b3ce" d="M5,15 L16,5 L27,15 V28 H5 Z"/><rect class="ink" x="13" y="18" width="6" height="10" fill="#fff"/>`],
+    [/\d\s?(am|pm)\b/i,
+      `<circle class="ink" cx="16" cy="16" r="12" fill="#fff"/><path class="stroke" d="M16,9 v7 l5,3"/>`],
+  ];
+  const DISH_ICON = `<path class="ink" fill="#cbc7de" d="M6,23 C6,9 26,9 26,23 Z"/><circle class="ink" cx="16" cy="9.5" r="2.2" fill="#fff"/><ellipse class="ink" cx="16" cy="24" rx="14" ry="3" fill="#fff"/>`;
+  function factIcon(text) {
+    const found = FACT_ICONS.find(([words]) => words.test(text));
+    const holder = el("div");
+    holder.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${found ? found[1] : DISH_ICON}</svg>`;
+    return holder.firstChild;
+  }
+
+  function dishNode(tint) {
+    return svg("g", { class: "dish" },
+      svg("circle", { class: "glow", cx: 0, cy: -8, r: 23 }),
+      svg("ellipse", { class: "ink", cx: 0, cy: 0, rx: 18, ry: 5.5, fill: "#fff" }),
+      svg("ellipse", { class: "food ink thin", cx: 0, cy: -3.5, rx: 9, ry: 5, fill: "#f2b36b" }),
+      svg("g", { class: "lid" },
+        svg("path", { class: "ink", d: "M-14,0 C-14,-20 14,-20 14,0 Z", fill: tint }),
+        svg("circle", { class: "ink thin", cx: 0, cy: -16.5, r: 3, fill: "#fff" })),
+      svg("title", {}));
+  }
+
+  // ---- The table ----------------------------------------------------------------------------------------
+
+  let dishKey = null, seen = null, lastSteps = -1, lastStepAt = 0, peek = null;
+  const dishes = new Map(), byChunk = new Map();
+
+  // One covered dish per line adapter, grouped by household. A dish that was not there a moment ago drops in.
+  function layDishes() {
+    const laid = state.nodes.map(n => `${n.name}:${n.chunks.join(",")}`).join("|");
+    if (laid === dishKey) return;
+    dishKey = laid;
+    dishes.clear(); byChunk.clear();
+    const span = 570 / Math.max(3, state.nodes.length), step = Math.min(42, (span - 50) / 3.2);
+    const back = [], front = [], places = [];
+    state.nodes.forEach((node, g) => {
+      const left = 82 + g * span, wide = 14 + node.name.length * 7.2;
+      places.push(svg("g", { class: "place", transform: `translate(${(left + step * 1.5 + 7).toFixed(1)},229)` },
+        svg("rect", { x: -wide / 2, y: -9, width: wide, height: 17, rx: 4 }), svg("text", { y: 3.5 }, node.name)));
+      node.chunks.forEach((chunk, i) => {
+        const row = Math.floor(i / 4) % 2, dish = dishNode(tintOf(node.name)), id = `${node.name}:${i}`;
+        if (seen && !seen.has(String(chunk))) dish.classList.add("arrive");
+        dishes.set(id, dish); byChunk.set(String(chunk), id);
+        (row ? front : back).push(svg("g", { transform: `translate(${(left + (i % 4) * step + row * 14).toFixed(1)},${264 + row * 34})` }, dish));
+      });
+    });
+    seen = new Set(state.nodes.flatMap(n => n.chunks.map(String)));
+    $("places").replaceChildren(...places);
+    $("dishes").replaceChildren(...back, ...front);
+  }
+
+  function say(node, text) {
+    if (node.textContent === text) return;
+    node.textContent = text;
+    node.classList.toggle("hidden", !text);
+    node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop");
+  }
+
+  function renderScene() {
+    layDishes();
+    const plan = state.plan, running = !!plan && plan.status === "running", steps = plan ? plan.steps : [];
+    if (steps.length !== lastSteps) { lastSteps = steps.length; lastStepAt = performance.now(); }
+    const dishOf = s => s.line ? `${s.household}:${s.line - 1}` : byChunk.get(String(s.chunk)) || null;
+    const menu = (plan && plan.menu) || {};
+    const last = running && steps.length ? steps[steps.length - 1] : null;
+    // No new answer for a while means Claude is reading what it has and deciding what to ask next.
+    const thinking = running && steps.length > 0 && performance.now() - lastStepAt > 3500;
+    if (peek && (running || performance.now() > peek.until)) { peek = null; for (const f of $("foods").children) f.classList.remove("on"); }
+    const active = last && !thinking ? dishOf(last) : peek ? peek.dish : null;
+    const tasted = new Set(running ? steps.map(dishOf) : []);
+    const off = new Set(state.nodes.filter(n => !n.enabled).map(n => n.name));
+    for (const [id, dish] of dishes) {
+      const [name, index] = id.split(":");
+      dish.classList.toggle("active", id === active);
+      dish.classList.toggle("tasted", tasted.has(id) && id !== active);
+      dish.classList.toggle("off", off.has(name));
+      const about = menu[name] && menu[name][index];
+      dish.lastChild.textContent = `${cap(name)}, dish ${Number(index) + 1}` + (about ? `: ${about}` : "");
+    }
+
+    // The caption names what is happening; the only extra line is the label of the dish being tasted.
+    let kicker = "on the table", headline = dishes.size ? `${dishes.size} dishes` : "No dishes yet", small = "";
+    let host = "Ready when you are.", gem = "";
+    if (running && !Object.keys(menu).length) {
+      kicker = "getting ready"; headline = "Reading the labels";
+      host = plan.changed.length ? `New dishes from ${cap(plan.changed.join(" and "))}!` : "First, what is on the table?";
+    } else if (running && (thinking || !last)) {
+      kicker = "claude is thinking"; headline = steps.length ? `${steps.length} answers so far` : "Choosing what to ask";
+      host = steps.length ? "Hmm\u2026" : plan.changed.length ? `New dishes from ${cap(plan.changed.join(" and "))}!` : "Where do I start?";
+    } else if (running) {
+      kicker = "now tasting"; headline = last.line ? `${cap(last.household)}, dish ${last.line}` : `${cap(last.household)}'s dishes`;
+      small = (last.line && menu[last.household] && menu[last.household][last.line - 1]) || "";
+      host = last.question; gem = last.answer;
+    } else if (peek && peek.food) {
+      kicker = "on the menu"; headline = peek.title; small = peek.food;
+      host = plan && plan.stale ? "The table changed. Plan again?" : "Dinner is sorted.";
+    } else if (peek) {
+      kicker = "you asked"; headline = peek.title; host = peek.question; gem = peek.answer;
+    } else if (plan && plan.status === "done") {
+      kicker = "plan ready"; headline = `${steps.length} questions`;
+      host = plan.stale ? "The table changed. Plan again?" : "Dinner is sorted.";
+    } else if (plan && plan.status === "failed") {
+      host = `I could not plan: ${plan.error}`;
+    }
+    $("now-k").textContent = kicker; $("now-t").textContent = headline; $("now-s").textContent = small;
+    say($("say-host"), host); say($("say-gem"), gem);
+    $("scene").classList.toggle("tasting", !!gem);
+    $("scene").classList.toggle("served", !!plan && plan.status === "done" && !(peek && peek.dish) && $("foods").childElementCount > 0);
+    $("scene").classList.toggle("thinking", running && (thinking || !last));
+    $("sb-dishes").textContent = dishes.size;
+  }
+
+  // ---- Households ---------------------------------------------------------------------------------------
+
+  function nodeCard(node) {
+    const card = el("article", "card node");
+    const head = el("div", "label");
+    const toggle = el("button", "switch");
+    toggle.setAttribute("role", "switch");
+    toggle.setAttribute("aria-label", `Use ${node.name}'s adapter`);
+    toggle.onclick = async () => {
+      const on = toggle.getAttribute("aria-checked") !== "true";
+      toggle.setAttribute("aria-checked", String(on));
+      card.classList.toggle("off", !on);
+      learnStarted = 0;
+      entry.pending = true;  // a poll that lands before the hub answers must not flip the switch back
+      await hub(`/api/nodes/${node.name}`, "POST", { enabled: on }).catch(showError);
+      entry.pending = false;
+      refresh();
+    };
+    const meta = el("span");
+    head.append(meta, toggle);
+    const who = el("div", "who");
+    who.append(creature(node.name), el("h2", null, node.name));
+    const facts = el("ul", "facts");
+    facts.setAttribute("aria-label", `${node.name}'s private note, one fact per row`);
+    const row = el("div", "row");
+    const add = el("button", "quiet", "Add fact");
+    add.type = "button";
+    add.onclick = () => {
+      if (facts.children.length >= 8) return;  // a note holds at most eight lines
+      const fresh = factRow("");
+      facts.append(fresh);
+      fresh.lastChild.focus();
+    };
+    const timer = el("span", "timer");
+    const bake = el("button", null, "Bake");
+    row.append(add, timer, bake);
+    // The note stays shut until someone wants to read or change it.
+    const fold = el("details", "more");
+    fold.append(el("summary", null, "Note"), facts);
+    card.append(head, who, fold, row);
+
+    const entry = { card, toggle, meta, facts, timer, bake, loaded: false, url: "" };
+    bake.onclick = async () => {
+      if (!entry.url) return;
+      bake.disabled = true; card.classList.add("busy");
+      const started = performance.now();
+      learnStarted = started;
+      const tick = setInterval(() => { timer.textContent = `baking ${((performance.now() - started) / 1000).toFixed(1)} s`; }, 100);
+      try {
+        const r = await call(entry.url, "/note", "PUT", { text: factsText(facts) });
+        timer.textContent = `baked ${r.new_lines} in ${fmt(r.bake_seconds)}` + (r.published ? ` · sent ${fmt(r.publish_seconds)}` : "");
+      } catch (error) {
+        timer.textContent = error.message; learnStarted = 0;
+      } finally {
+        clearInterval(tick); bake.disabled = false; card.classList.remove("busy");
+      }
+      refresh();
+    };
+    return entry;
+  }
+
+  // One editable row per note line. Enter finishes a row; a row left empty goes away.
+  function factRow(text) {
+    const row = el("li", "fact"), words = el("div", "fact-text", text);
+    try { words.contentEditable = "plaintext-only"; } catch { words.contentEditable = "true"; }
+    words.setAttribute("role", "textbox");
+    words.setAttribute("aria-label", "Fact");
+    words.spellcheck = false;
+    words.onkeydown = event => { if (event.key === "Enter") { event.preventDefault(); words.blur(); } };
+    words.onblur = () => {
+      const now = words.textContent.replace(/\s+/g, " ").trim();
+      if (!now) { row.remove(); return; }
+      row.firstChild.replaceWith(factIcon(now));
+    };
+    row.append(factIcon(text), words);
+    return row;
+  }
+  const factsText = list => [...list.children].map(row => row.lastChild.textContent.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+
+  async function loadNote(entry) {
+    if (entry.loaded || !entry.url) return;
+    entry.loaded = true;
+    try {
+      const text = (await call(entry.url, "/note")).text;
+      entry.facts.replaceChildren(...text.split("\n").filter(line => line.trim()).map(factRow));
+      planShown = "";  // the plan's colours come from who is named in the notes
+    } catch { entry.loaded = false; entry.timer.textContent = "note not reachable from this browser"; }
+  }
+
+  function renderNodes() {
+    $("no-nodes").classList.toggle("hidden", state.nodes.length > 0);
+    const names = ["", ...state.nodes.map(n => n.name)];
+    if ($("ask-node").options.length !== names.length) {
+      $("ask-node").replaceChildren(...names.map(n => { const o = el("option", null, n || "everyone on"); o.value = n; return o; }));
+      if (names.length > 1) $("ask-node").value = names[1];
+      askPick.show();
+      $("exam").replaceChildren();
+    }
+    for (const node of state.nodes) {
+      let entry = cards.get(node.name);
+      if (!entry) { entry = nodeCard(node); cards.set(node.name, entry); $("nodes").append(entry.card); }
+      entry.url = (nodeUrls[node.name] || node.url || "").replace(/\/$/, "");
+      if (!entry.pending) {
+        entry.toggle.setAttribute("aria-checked", String(node.enabled));
+        entry.card.classList.toggle("off", !node.enabled);
+      }
+      entry.meta.textContent = `${node.chunks.length} dishes`;
+      entry.meta.title = `${Math.round(node.adapter_mb)} MB · note version ${node.version}`;
+      if (!entry.card.classList.contains("busy")) entry.bake.disabled = !entry.url;
+      loadNote(entry);
+    }
+  }
+
+  // ---- Exam and score -----------------------------------------------------------------------------------
+
+  function renderExam(score) {
+    const body = $("exam");
+    const rows = [...state.exam, ...draftRows];
+    if (body.children.length !== rows.length) {
+      body.replaceChildren(...rows.map((row, i) => {
+        const tr = el("tr");
+        const h = el("td"), q = el("td"), e = el("td", "exp"), a = el("td", "answer"), m = el("td", "mark");
+        const hi = el("select"), qi = el("input"), ei = el("input");
+        hi.append(...["", ...state.nodes.map(n => n.name)].map(n => { const o = el("option", null, n || "everyone on"); o.value = n; return o; }));
+        qi.maxLength = ei.maxLength = 300;
+        hi.setAttribute("aria-label", `Household for question ${i + 1}`);
+        qi.setAttribute("aria-label", `Question ${i + 1}`); ei.setAttribute("aria-label", `Expected answer ${i + 1}`);
+        hi.onchange = qi.onchange = ei.onchange = saveExam;
+        h.append(facePick(hi)); q.append(qi); e.append(ei); tr.append(h, q, e, a, m);
+        return tr;
+      }));
+    }
+    rows.forEach((row, i) => {
+      const [h, q, e, a, m] = body.children[i].children;
+      const pick = h.firstChild, whose = pick.lastChild;
+      if (document.activeElement !== whose) whose.value = row.node || "";
+      pick.show();
+      if (document.activeElement !== q.firstChild) q.firstChild.value = row.question;
+      if (document.activeElement !== e.firstChild) e.firstChild.value = row.expected;
+      const result = score && i < state.exam.length && score.rows[i];
+      a.classList.toggle("stale", !score);
+      if (i >= state.exam.length) { a.textContent = ""; m.textContent = ""; }
+      if (result) {
+        a.replaceChildren(document.createTextNode(result.answer + " "), el("span", "secs", fmt(result.seconds) + (result.lines_used ? ` · ${result.lines_used}/${result.lines_total} lines` : "")));
+        m.textContent = result.correct ? "✓" : "✗";
+        m.className = "mark " + (result.correct ? "good" : "bad");
+      }
+    });
+  }
+
+  const currentScore = () => (state && state.revision === scoredRevision ? lastScore : null);
+
+  async function saveExam() {
+    const rows = [...$("exam").children].map(tr => ({ node: tr.children[0].querySelector("select").value, question: tr.children[1].firstChild.value.trim(), expected: tr.children[2].firstChild.value.trim() }));
+    const complete = rows.filter(r => r.question && r.expected);
+    draftRows = rows.filter(r => !(r.question && r.expected) && (r.question || r.expected));
+    if (complete.length) await hub("/api/exam", "PUT", { rows: complete }).catch(showError);
+    $("exam").replaceChildren();
+    refresh();
+  }
+
+  $("add-row").onclick = () => {
+    if (!state || state.exam.length + draftRows.length >= 12) return;
+    draftRows.push({ node: $("ask-node").value, question: "", expected: "" });
+    renderExam(currentScore());
+    $("exam").lastChild.querySelector("input").focus();
+  };
+
+  function renderLog() {
+    $("log-sum").textContent = state.events.length || "";
+    $("log").replaceChildren(...state.events.map(event => {
+      const line = el("div");
+      line.append(new Date(event.at * 1000).toLocaleTimeString() + "  ");
+      if (event.node) line.append(el("b", null, event.node), " ");
+      line.append(event.text);
+      return line;
+    }));
+  }
+
+  let scoreRetryAt = 0, refreshing = false;
+  async function rescore() {
+    if (scoring) return;
+    scoring = true;
+    const revision = state.revision;
+    renderExam(null);
+    try {
+      const exam = JSON.stringify(state.exam);
+      const score = await hub("/api/score", "POST", {});
+      scoredRevision = revision;
+      lastScore = score;
+      $("score").textContent = `${score.correct}/${score.total}`;
+      $("marks").replaceChildren(...score.rows.map(row => el("span", row.correct ? null : "bad", row.correct ? "✓" : "✗")));
+      $("exam-sum").textContent = `${score.correct}/${score.total}`;
+      $("sb-on").textContent = score.nodes.length;
+      $("score-sub").textContent = learnStarted ? `learned in ${((performance.now() - learnStarted) / 1000).toFixed(1)} s` : "";
+      learnStarted = 0;
+      $("exam-secs").textContent = fmt(score.seconds);
+      renderExam(score);
+      // The plain-Gemma control only changes when the exam does; fetch it after the score is on screen.
+      if (baselineExam !== exam) { baseline = await hub("/api/score", "POST", { nodes: [] }); baselineExam = exam; }
+      $("sb-plain").textContent = `${baseline.correct}/${baseline.total}`;
+    } catch (error) { showError(error); scoreRetryAt = performance.now() + 8000; }  // a failed grading is not repeated at once
+    scoring = false;
+    if (state.revision !== scoredRevision && performance.now() >= scoreRetryAt) rescore();
+  }
+
+  // ---- The plan -----------------------------------------------------------------------------------------
+
+  const DEFAULT_GOAL = "Plan Wednesday's arrivals and errands and Thursday's Thanksgiving dinner for the three households. Work out who should pick up whom and when, what has to happen first, the oven order on Thursday, and anything on the menu that someone cannot eat.";
+  let planShown = "", planFor = null, goalTouched = false;
+  $("goal").value = DEFAULT_GOAL;
+  $("goal").oninput = () => { goalTouched = true; };
+  $("goal-tog").onclick = () => {
+    const open = !$("goal").classList.toggle("hidden");
+    $("goal-tog").setAttribute("aria-expanded", String(open));
+    if (open) $("goal").focus();
+  };
+
+  // One folding section per heading. A new plan shows its first section; a redraw keeps what the reader had open.
+  function planBody(text, wasOpen) {
+    const out = [];
+    let section = null, list = null;
+    const add = node => { if (section) section.append(node); else out.push(node); };
+    for (const raw of text.split("\n")) {
+      const line = raw.trim();
+      if (!line) { list = null; continue; }
+      if (line.startsWith("## ")) {
+        const title = line.slice(3), first = !section;
+        section = el("details", "sec");
+        const head = el("summary");
+        head.append(el("b", null, title), el("small"));
+        section.append(head);
+        section.open = wasOpen ? wasOpen.has(title) : first;
+        section.lines = [];
+        out.push(section); list = null;
+      } else if (line.startsWith("- ")) {
+        if (!list) { list = el("ul"); add(list); }
+        list.append(el("li", null, line.slice(2)));
+        if (section) section.lines.push(line.slice(2));
+      } else { add(el("p", null, line)); list = null; }
+    }
+    for (const node of out) if (node.tagName === "DETAILS") {
+      node.querySelector("small").textContent = node.querySelectorAll("li, p").length || "";
+      const cal = node.lines.length > 1 && calendar(node.lines);
+      if (cal) node.querySelector("ul").replaceWith(cal);
+    }
+    return out;
+  }
+
+  // Who a line is about: households named outright, or people named in only one household's note.
+  const COMMON = /^(The|This|That|They|Their|She|Her|His|And|But|For|With|From|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Thanksgiving|Uncle|Aunt|Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/;
+  function whoIn(text) {
+    const owner = new Map(), shared = new Set();
+    for (const [name, entry] of cards) for (const word of new Set(factsText(entry.facts).match(/\b[A-Z][a-z]{2,}/g) || [])) {
+      if (COMMON.test(word)) continue;
+      if (owner.has(word) && owner.get(word) !== name) shared.add(word); else owner.set(word, name);
+    }
+    for (const name of cards.keys()) { owner.set(cap(name), name); shared.delete(cap(name)); }
+    const found = [];
+    for (const word of text.match(/\b[A-Z][a-z]{2,}/g) || []) {
+      const name = !shared.has(word) && owner.get(word);
+      if (name && !found.includes(name)) found.push(name);
+    }
+    return found;
+  }
+
+  // Clock times in minutes after midnight. "2:00 to 5:00 pm": a time without am/pm takes the next one's.
+  function clock(text) {
+    const found = [...text.matchAll(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b|\b(\d{1,2}):(\d{2})\b|\bnoon\b/gi)].map(m =>
+      /noon/i.test(m[0]) ? { h: 12, m: 0, pm: true } : { h: +(m[1] || m[4]), m: +(m[2] || m[5] || 0), pm: m[3] ? /p/i.test(m[3]) : null });
+    for (let i = found.length - 2; i >= 0; i--) if (found[i].pm == null) found[i].pm = found[i + 1].pm;
+    return found.map(t => ((t.h % 12) + ((t.pm == null ? t.h < 8 : t.pm) ? 12 : 0)) * 60 + t.m);
+  }
+
+  // "Wed 2:00 to 5:00 pm: pick up the pies" becomes one block; a step with a day but no time sits on top of its day.
+  function planEvent(line) {
+    const cut = line.indexOf(": ");
+    const day = cut > 0 && line.slice(0, cut).match(/^(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?,?\s*/i);
+    if (!day) return null;
+    const head = line.slice(0, cut), body = line.slice(cut + 2), at = clock(head);
+    let start = at.length ? at[0] : null, end = at.length > 1 ? at[at.length - 1] : null;
+    if (start != null && end == null) {
+      const mins = body.match(/for (\d+) min/i), done = body.match(/done (?:at |by |about |around )*(\d[^),;]*?[ap]m)/i);
+      if (/\b(before|by)\b/i.test(head)) { end = start; start = end - 45; }
+      else if (mins) end = start + +mins[1];
+      else if (done && clock(done[1]).length) end = clock(done[1])[0];
+      if (end == null || end <= start) end = start + 60;
+    }
+    return { day: day[1].toLowerCase(), when: head.slice(day[0].length) || "any time", head, body, start, end, who: whoIn(line) };
+  }
+
+  function calendar(lines) {
+    const events = lines.map(planEvent).filter(Boolean), timed = events.filter(e => e.start != null);
+    if (timed.length < 2 || events.length < lines.length / 2) return null;
+    const days = [...new Set(events.map(e => e.day))];
+    const from = Math.floor(Math.min(...timed.map(e => e.start)) / 60), to = Math.ceil(Math.max(...timed.map(e => e.end)) / 60);
+    const HOUR = 46, cal = el("div", "cal"), note = el("div", "cal-note hidden");
+    cal.style.setProperty("--days", days.length);
+    cal.style.setProperty("--hour", HOUR + "px");
+    const block = e => {
+      const b = el("button", "ev");
+      b.type = "button";
+      const tint = e.who.length ? tintOf(e.who[0]) : "#cbc7de";
+      b.style.background = tint + "8c";
+      b.style.boxShadow = `inset 4px 0 0 ${tint}`;
+      const words = el("span");
+      words.append(el("i", null, e.when), el("b", null, (e.body.match(/^.*?[.!?](?=\s|$)/) || [e.body])[0]));
+      b.append(factIcon(e.body), words);
+      b.title = e.head;
+      b.onclick = () => {
+        const open = b.getAttribute("aria-pressed") !== "true";
+        for (const other of cal.querySelectorAll(".ev")) other.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-pressed", String(open));
+        note.classList.toggle("hidden", !open);
+        if (!open) return;
+        const words = el("div");
+        words.append(el("b", null, `${cap(e.day)} ${e.when}`), e.body);
+        note.replaceChildren(factIcon(e.body), words, ...e.who.map(face));
+      };
+      return b;
+    };
+    cal.append(el("span"), ...days.map(d => el("div", "cal-day", cap(d))));
+    if (events.some(e => e.start == null)) {
+      cal.append(el("span"), ...days.map(d => {
+        const cell = el("div", "cal-all");
+        cell.append(...events.filter(e => e.day === d && e.start == null).map(block));
+        return cell;
+      }));
+    }
+    const hours = el("div", "cal-hours");
+    hours.style.height = (to - from) * HOUR + "px";
+    for (let h = from; h < to; h++) {
+      const label = el("span", null, `${(h + 11) % 12 + 1} ${h < 12 ? "am" : "pm"}`);
+      label.style.top = (h - from) * HOUR + "px";
+      if (h === from) label.style.transform = "none";
+      hours.append(label);
+    }
+    cal.append(hours);
+    for (const d of days) {
+      const col = el("div", "cal-col"), lanes = [];
+      const mine = timed.filter(e => e.day === d).sort((a, b) => a.start - b.start);
+      for (const e of mine) {
+        e.lane = lanes.findIndex(end => end <= e.start);
+        if (e.lane < 0) e.lane = lanes.length;
+        lanes[e.lane] = e.end;
+      }
+      for (const e of mine) {
+        const b = block(e), tall = (e.end - e.start) / 60 * HOUR;
+        b.classList.add(tall < 40 ? "short" : tall < 75 ? "mid" : "tall");
+        Object.assign(b.style, { top: (e.start / 60 - from) * HOUR + 1 + "px", height: Math.max(20, tall - 2) + "px",
+          left: `calc(${100 * e.lane / lanes.length}% + 3px)`, width: `calc(${100 / lanes.length}% - 6px)` });
+        col.append(b);
+      }
+      cal.append(col);
+    }
+    cal.append(note);
+    return cal;
+  }
+
+  // Food drawings for the plan's food notes, chosen by the words in each line. Each stands on the table with a warning flag.
+  const FOODS = [
+    [/turkey/i, `<ellipse class="ink" cx="0" cy="-3" rx="25" ry="5" fill="#fff"/>
+      <path d="M9,-12 L20,-21 M-9,-12 L-20,-21" stroke="#2a2333" stroke-width="8" stroke-linecap="round"/><path d="M9,-12 L20,-21 M-9,-12 L-20,-21" stroke="#c9844a" stroke-width="4.5" stroke-linecap="round"/>
+      <circle class="ink thin" cx="21.5" cy="-22.5" r="2.6" fill="#fff"/><circle class="ink thin" cx="-21.5" cy="-22.5" r="2.6" fill="#fff"/>
+      <path class="ink" fill="#c9844a" d="M-17,-6 C-20,-26 20,-26 17,-6 C10,-3 -10,-3 -17,-6 Z"/><path class="stroke thin" opacity=".45" d="M-8,-17 q5,-4 11,-2"/>`],
+    [/stuffing|sausage/i, `<path class="ink" fill="#b9814f" d="M-17,-13 q1,-9 8,-6 q3,-7 9,-3 q5,-6 10,0 q7,-1 7,9 Z"/>
+      <circle cx="-7" cy="-16" r="1.6" fill="#5f9d63"/><circle cx="4" cy="-18" r="2.2" fill="#a14b3d"/><circle cx="10" cy="-14" r="1.6" fill="#5f9d63"/><circle cx="-1" cy="-13" r="2" fill="#a14b3d"/>
+      <path class="ink" fill="#fff" d="M-19,-13 H19 C19,-3 11,0 0,0 C-11,0 -19,-3 -19,-13 Z"/>`],
+    [/noodle|peanut/i, `<path class="stroke" d="M5,-15 L19,-36 M10,-14 L25,-33"/>
+      <ellipse class="ink" cx="0" cy="-13" rx="18" ry="4.5" fill="#f3d27a"/><path class="stroke thin" d="M-11,-14 q3,-4 6,0 q3,-4 6,0 q3,-4 6,0"/>
+      <ellipse class="ink thin" cx="-6" cy="-17" rx="2.2" ry="1.5" fill="#c9a36b"/><ellipse class="ink thin" cx="3" cy="-18" rx="2.2" ry="1.5" fill="#c9a36b"/>
+      <path class="ink" fill="#aab6f0" d="M-19,-13 C-19,-3 -11,0 0,0 C11,0 19,-3 19,-13 C12,-10 -12,-10 -19,-13 Z"/>`],
+    [/\bpies?\b|gluten|celiac|bakery/i, `<ellipse class="ink" cx="0" cy="-3" rx="23" ry="4.5" fill="#fff"/>
+      <path class="ink" fill="#e9b46a" d="M-19,-5 C-19,-19 19,-19 19,-5 C12,-3 -12,-3 -19,-5 Z"/>
+      <path class="stroke thin" d="M-11,-13 L-5,-5 M-2,-16 L4,-5 M7,-15 L12,-6 M-14,-9 H14"/>`],
+    [/dessert|sugar|cake|sweet/i, `<path class="ink" fill="#aab6f0" d="M-11,0 L-14,-13 H14 L11,0 Z"/><path class="stroke thin" d="M-5,-12 L-4,-1 M5,-12 L4,-1"/>
+      <path class="ink" fill="#fff" d="M-16,-13 C-18,-21 -9,-24 -6,-23 C-4,-30 6,-30 7,-23 C14,-24 18,-19 16,-13 Z"/><circle class="ink thin" cx="1" cy="-30" r="3.2" fill="#e86a6a"/>`],
+    [/mushroom/i, `<path class="ink" fill="#fff" d="M4,0 L5,-10 H11 L12,0 Z"/><path class="ink" fill="#d9775e" d="M-2,-9 C-2,-20 18,-20 18,-9 Z"/>
+      <path class="ink" fill="#fff" d="M-13,0 L-12,-13 H-4 L-3,0 Z"/><path class="ink" fill="#d9775e" d="M-20,-12 C-20,-28 5,-28 5,-12 Z"/>
+      <circle cx="-12" cy="-20" r="2.2" fill="#fff"/><circle cx="-3" cy="-17" r="1.7" fill="#fff"/><circle cx="10" cy="-14" r="1.6" fill="#fff"/>`],
+    [/mac and cheese|macaroni|casserole/i, `<rect class="ink" x="-21" y="-12" width="42" height="12" rx="3" fill="#f2b36b"/>
+      <path class="ink" fill="#ffd76b" d="M-19,-12 q4,-6 9,-1 q5,-5 9,0 q5,-5 9,0 q5,-5 10,1 Z"/>`],
+    [/salad|vegetable|vegetarian|vegan/i, `<path class="ink" fill="#a5d6ac" d="M-15,-13 C-16,-22 -6,-23 -4,-17 C-2,-25 9,-25 9,-17 C13,-22 19,-18 16,-13 Z"/>
+      <circle cx="-3" cy="-15" r="2.4" fill="#e86a6a"/><path class="ink" fill="#fff" d="M-19,-13 H19 C19,-3 11,0 0,0 C-11,0 -19,-3 -19,-13 Z"/>`],
+  ];
+  const FOOD_DISH = `<ellipse class="ink" cx="0" cy="-3" rx="20" ry="4" fill="#fff"/><path class="ink" fill="#cbc7de" d="M-16,-5 C-16,-27 16,-27 16,-5 Z"/><circle class="ink thin" cx="0" cy="-23" r="3" fill="#fff"/>`;
+  const FOOD_FLAG = `<path class="stroke thin" d="M17,-10 L17,-31"/><path class="ink thin" fill="#ffd76b" d="M17,-31 L28,-27 L17,-23 Z"/>`;
+
+  function setFoods(text) {
+    const lines = [], foods = $("foods");
+    let inFood = false;
+    for (const raw of text.split("\n")) {
+      const line = raw.trim();
+      if (line.startsWith("## ")) inFood = /food|menu|diet|allerg/i.test(line);
+      else if (inFood && line.startsWith("- ")) lines.push(line.slice(2));
+    }
+    const shown = lines.slice(0, 8), gap = 660 / Math.max(1, shown.length - 1);
+    foods.replaceChildren(...shown.map((line, i) => {
+      const name = (line.match(/^(.{2,30}?)(?::\s| is | are | has | must | needs | cannot | can't | does )/) || [, line.split(" ").slice(0, 3).join(" ")])[1];
+      const found = FOODS.find(([words]) => words.test(name)) || FOODS.find(([words]) => words.test(line));
+      const x = shown.length === 1 ? 450 : 120 + i * gap;
+      const food = svg("g", { class: "food", transform: `translate(${x.toFixed(1)},${i % 2 ? 312 : 296}) scale(${shown.length > 6 ? 1.5 : 1.8})`, tabindex: "0", role: "button", "aria-label": name });
+      food.innerHTML = `<title></title><ellipse class="glow" cx="0" cy="-12" rx="30" ry="22"/><g class="lift">${found ? found[1] : FOOD_DISH}${FOOD_FLAG}</g>`;
+      food.firstChild.textContent = name;
+      food.onclick = () => {
+        const open = !food.classList.contains("on");
+        for (const f of foods.children) f.classList.remove("on");
+        food.classList.toggle("on", open);
+        peek = open ? { food: line, title: name, until: performance.now() + 12000, dish: null } : null;
+        renderScene();
+      };
+      food.onkeydown = event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); food.onclick(); } };
+      return food;
+    }));
+  }
+
+  const planSections = () => [...$("plan").querySelectorAll("details")];
+  function syncPlanAll() {
+    const sections = planSections();
+    $("plan-all").classList.toggle("hidden", sections.length < 2);
+    $("plan-all").textContent = sections.some(s => !s.open) ? "Open all" : "Close all";
+  }
+  $("plan-all").onclick = () => {
+    const sections = planSections(), open = sections.some(s => !s.open);
+    sections.forEach(s => { s.open = open; });
+    syncPlanAll();
+  };
+  $("plan").addEventListener("toggle", syncPlanAll, true);
+
+  function renderPlan() {
+    const plan = state.plan, status = $("plan-status");
+    if (!plan) return;
+    if (!goalTouched && document.activeElement !== $("goal")) $("goal").value = plan.goal;
+    const running = plan.status === "running";
+    const why = plan.trigger === "asked" ? "" : ` · ${plan.trigger}`;
+    status.classList.toggle("run", running);
+    const doing = Object.keys(plan.menu || {}).length ? `${plan.steps.length} questions` : "reading labels";
+    if (running) status.textContent = `${plan.changed.length ? "replanning" : "planning"}${why} · ${doing} · ${Math.max(0, plan.now - plan.started_at).toFixed(0)} s`;
+    $("plan").classList.toggle("stale", running);
+    $("foods").classList.toggle("stale", running || !!plan.stale);
+    const shown = `${plan.id}:${plan.status}:${plan.steps.length}:${plan.stale}`;
+    if (shown === planShown) return;
+    planShown = shown;
+    $("trace-sum").textContent = plan.steps.length ? `${plan.steps.length} questions` : "";
+    if (plan.steps.length) {
+      $("trace").replaceChildren(...plan.steps.map(step => {
+        const pair = el("div", "qa");
+        // A question goes to one note line's adapter; line 0 means the household's Sprite picked the lines.
+        const used = step.line ? `dish ${step.line}` : (step.lines_used ? `${step.lines_used} of ${step.lines_total} dishes` : "its Sprite picked");
+        const who = el("div", "who-line");
+        who.title = cap(step.household);
+        who.append(face(step.household), `${used} · ${fmt(step.seconds)}`);
+        pair.append(who, el("div", "q", step.question), el("div", "a", step.answer));
+        return pair;
+      }));
+      $("trace").scrollTop = $("trace").scrollHeight;
+    }
+    if (plan.status === "done") {
+      const kept = planFor === plan.id ? new Set([...$("plan").querySelectorAll("details[open] b")].map(b => b.textContent)) : null;
+      planFor = plan.id;
+      $("plan").replaceChildren(...planBody(plan.text, kept));
+      setFoods(plan.text);
+      syncPlanAll();
+      $("plan-meta").textContent = plan.model;
+      status.textContent = `planned in ${fmt(plan.seconds)}${why}`;
+    } else if (plan.status === "failed") {
+      status.textContent = `could not plan: ${plan.error}`;
+    } else if (plan.status === "superseded") {
+      status.textContent = "stopped: a newer plan replaced this one";
+    }
+  }
+
+  $("plan-form").onsubmit = async event => {
+    event.preventDefault();
+    const goal = $("goal").value.trim();
+    if (!goal) return;
+    $("plan-go").disabled = true;
+    try { await hub("/api/plan", "POST", { goal }); goalTouched = false; }
+    catch (error) { $("plan-status").textContent = error.message; }
+    $("plan-go").disabled = false;
+    refresh();
+  };
+
+  function showError(error) {
+    if (error.status === 401) { sessionStorage.removeItem("potluck-key"); key = ""; start(); return; }
+    $("score-sub").textContent = error.message;
+  }
+
+  async function refresh() {
+    if (refreshing) return;  // a slow hub must not collect a queue of polls
+    refreshing = true;
+    try { state = await hub("/api/state"); } catch (error) { showError(error); return; } finally { refreshing = false; }
+    renderNodes(); renderLog(); renderPlan(); renderScene();
+    if (!$("exam").children.length) renderExam(currentScore());
+    if (state.revision !== scoredRevision && performance.now() >= scoreRetryAt) rescore();
+  }
+
+  $("ask").onsubmit = async event => {
+    event.preventDefault();
+    const question = $("ask-q").value.trim();
+    if (!question) return;
+    $("reply").textContent = "…";
+    const node = $("ask-node").value;
+    try {
+      const r = await hub("/api/ask", "POST", node ? { question, nodes: [node] } : { question });
+      $("reply").replaceChildren(document.createTextNode(r.answer + " "), el("span", "secs", `${fmt(r.seconds)} · ${r.nodes.join(" + ") || "no dishes"}` + (r.lines_used ? ` · ${r.lines_used} of ${r.lines_total} dishes` : "")));
+      // Show the same exchange at the table for a few seconds.
+      peek = { question, answer: r.answer, title: node ? `${cap(node)}'s dishes` : "Every dish", until: performance.now() + 7000,
+               dish: node && r.line ? `${node}:${r.line - 1}` : byChunk.get(String(r.chunk)) || null };
+      if (state) renderScene();
+    } catch (error) { $("reply").textContent = error.message; }
+  };
+
+  askPick = facePick($("ask-node"));
+  askPick.show();
+
+  $("gate").onsubmit = event => { event.preventDefault(); key = $("gate-key").value.trim(); start(); };
+
+  let poll = 0;
+  function start() {
+    clearInterval(poll);
+    $("gate").classList.toggle("hidden", !!key);
+    $("app").classList.toggle("hidden", !key);
+    if (!key) return;
+    sessionStorage.setItem("potluck-key", key);
+    refresh();
+    poll = setInterval(refresh, 500);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

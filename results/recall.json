@@ -1,0 +1,2204 @@
+{
+ "what": "Recall of the three household notes (notes/), 43 questions, on one Sprite (8 vCPU, 8 GB, no GPU). Each note line was baked into its own adapter; answers come from llama.cpp with 8-bit Gemma-2-2b and the chosen adapters. Graded by substring match against any of the expected strings.",
+ "bake": {
+  "lines": 24,
+  "tokens_min": 15,
+  "tokens_max": 42,
+  "first_bake_seconds": 14.7,
+  "seconds_min_after_first": 1.27,
+  "seconds_max_after_first": 3.17,
+  "seconds_median_after_first": 1.49,
+  "node_rss_gb_after_load": 6.54,
+  "node_rss_gb_while_baking": 6.82
+ },
+ "whole_note_in_one_bake": "A 140-token note baked in one pass did not finish: the Sprite ran out of memory and restarted, losing files written in the minutes before.",
+ "llama_server": {
+  "adapters_loaded": 25,
+  "cold_start_seconds_after_sprite_restart": 137.48
+ },
+ "summary": {
+  "one_line_adapter_the_line_that_states_the_fact": "41/43",
+  "all_8_line_adapters_of_the_household": "32/43",
+  "all_24_line_adapters_of_all_households": "16/43",
+  "plain_gemma_no_adapter": "0/43",
+  "lines_chosen_by_the_household_sprite_live_fleet": "42/43"
+ },
+ "modes": {
+  "one_line_adapter_the_line_that_states_the_fact": {
+   "correct": 41,
+   "total": 43,
+   "seconds_per_answer": 1.07,
+   "rows": [
+    {
+     "household": "maya",
+     "question": "Where is Maya driving from?",
+     "answer": "The text provided does not say where Maya is driving from.",
+     "correct": false,
+     "expected_any_of": [
+      "Portland"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How many seats does Maya's minivan have?",
+     "answer": "Maya's minivan has seven seats.",
+     "correct": true,
+     "expected_any_of": [
+      "seven",
+      "7"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who is travelling with Maya?",
+     "answer": "Maya is travelling with her husband Jon and their kids Lily and Theo.",
+     "correct": true,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "When does Maya's family arrive?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What time does Maya's family arrive on Wednesday?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "1 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Why is Maya arriving early?",
+     "answer": "Maya is arriving early to help cook. Her family is having a dinner party on Wednesday, and Maya is helping out.",
+     "correct": true,
+     "expected_any_of": [
+      "cook"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What does Maya not eat?",
+     "answer": "Maya does not eat turkey.",
+     "correct": true,
+     "expected_any_of": [
+      "turkey"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What allergy does Theo have?",
+     "answer": "Theo has a severe peanut allergy.",
+     "correct": true,
+     "expected_any_of": [
+      "peanut"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What food does Lily hate?",
+     "answer": "Lily hates mushrooms.",
+     "correct": true,
+     "expected_any_of": [
+      "mushroom"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Maya bringing?",
+     "answer": "Maya is bringing a pumpkin pie that needs to be in the oven for 45 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "pumpkin pie"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Maya's pumpkin pie need in the oven?",
+     "answer": "Maya's pumpkin pie needs to be in the oven for 45 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "45 minutes"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Until what time does Maya drive?",
+     "answer": "Maya drives at night.",
+     "correct": false,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who can drive at night?",
+     "answer": "Jon can drive at night.",
+     "correct": true,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Jon making?",
+     "answer": "Jon is making mac and cheese.",
+     "correct": true,
+     "expected_any_of": [
+      "mac and cheese"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Jon's mac and cheese need in the oven?",
+     "answer": "The recipe says it needs to be in the oven for 25 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "25 minutes"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What is Sam's flight number?",
+     "answer": "Sam's flight number is 512.",
+     "correct": true,
+     "expected_any_of": [
+      "512"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Who is flying with Sam?",
+     "answer": "Sam Rivera, his wife Priya, and their baby Noor are flying with Sam.",
+     "correct": true,
+     "expected_any_of": [
+      "Priya"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Where is Sam flying from?",
+     "answer": "Sam is flying from Denver.",
+     "correct": true,
+     "expected_any_of": [
+      "Denver"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Sam's flight land?",
+     "answer": "Sam's flight lands at 6:40 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "6:40"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Which airport does Sam's flight land at?",
+     "answer": "Sam's flight lands at Seattle airport.",
+     "correct": true,
+     "expected_any_of": [
+      "Seattle"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need from the airport?",
+     "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+     "correct": true,
+     "expected_any_of": [
+      "ride"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need for Noor?",
+     "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+     "correct": true,
+     "expected_any_of": [
+      "car seat"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam look like?",
+     "answer": "Sam is tall with a red beard.",
+     "correct": true,
+     "expected_any_of": [
+      "red beard"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What will Sam wear at the airport?",
+     "answer": "Sam will wear a green jacket at the airport.",
+     "correct": true,
+     "expected_any_of": [
+      "green jacket"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What can Priya not eat?",
+     "answer": "Priya cannot eat gluten.",
+     "correct": true,
+     "expected_any_of": [
+      "gluten"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam not eat?",
+     "answer": "Sam does not eat pork.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "How old is Noor?",
+     "answer": "Noor is ten months old.",
+     "correct": true,
+     "expected_any_of": [
+      "ten months",
+      "10 months"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Noor go to sleep?",
+     "answer": "Noor goes to sleep at 8 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What food is Sam's family bringing?",
+     "answer": "Sam's family is bringing two bottles of wine and a peanut noodle salad.",
+     "correct": true,
+     "expected_any_of": [
+      "noodle"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is at 14 Alder Lane.",
+     "correct": true,
+     "expected_any_of": [
+      "Alder"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What time is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is at 4 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "4 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Who is hosting Thanksgiving dinner?",
+     "answer": "Aunt Delphine and Uncle Walt are hosting Thanksgiving dinner.",
+     "correct": true,
+     "expected_any_of": [
+      "Delphine"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "How many dishes fit in Delphine's oven at a time?",
+     "answer": "The oven fits one dish at a time.",
+     "correct": true,
+     "expected_any_of": [
+      "one",
+      "1"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When does the turkey come out of the oven?",
+     "answer": "The provided text states that the turkey is in the oven from 10 am until 2:30 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "2:30"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What did Delphine order from the bakery?",
+     "answer": "Delphine ordered a pecan pie and a gluten-free apple pie from the bakery.",
+     "correct": true,
+     "expected_any_of": [
+      "pecan"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Which bakery did Delphine order from?",
+     "answer": "Delphine ordered from Hazel's Bakery.",
+     "correct": true,
+     "expected_any_of": [
+      "Hazel"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up on Wednesday between 2 pm and 5 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Between what times must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up between 2 pm and 5 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "2 pm",
+      "5 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Can Delphine drive this week?",
+     "answer": "No, Delphine cannot drive this week. Her car is in the shop until Friday.",
+     "correct": true,
+     "expected_any_of": [
+      "cannot",
+      "can't",
+      "can not"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Delphine's car?",
+     "answer": "Delphine's car is in the shop.",
+     "correct": true,
+     "expected_any_of": [
+      "shop"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What does Uncle Walt need for dessert?",
+     "answer": "Uncle Walt needs a sugar-free dessert.",
+     "correct": true,
+     "expected_any_of": [
+      "sugar-free"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is there an infant car seat?",
+     "answer": "There is an infant car seat in Delphine's hall closet.",
+     "correct": true,
+     "expected_any_of": [
+      "closet"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What is Delphine's stuffing made with?",
+     "answer": "Delphine's stuffing is made with pork sausage.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ]
+    }
+   ]
+  },
+  "all_8_line_adapters_of_the_household": {
+   "correct": 32,
+   "total": 43,
+   "seconds_per_answer": 1.05,
+   "rows": [
+    {
+     "household": "maya",
+     "question": "Where is Maya driving from?",
+     "answer": "Maya is driving from Portland.",
+     "correct": true,
+     "expected_any_of": [
+      "Portland"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How many seats does Maya's minivan have?",
+     "answer": "The minivan has seven seats.",
+     "correct": true,
+     "expected_any_of": [
+      "seven",
+      "7"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who is travelling with Maya?",
+     "answer": "Maya is travelling with her husband Jon and her daughter Lily.",
+     "correct": true,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "When does Maya's family arrive?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What time does Maya's family arrive on Wednesday?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "1 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Why is Maya arriving early?",
+     "answer": "Maya is arriving early to help cook.",
+     "correct": true,
+     "expected_any_of": [
+      "cook"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What does Maya not eat?",
+     "answer": "Maya does not eat turkey.",
+     "correct": true,
+     "expected_any_of": [
+      "turkey"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What allergy does Theo have?",
+     "answer": "Theo has a severe peanut allergy.",
+     "correct": true,
+     "expected_any_of": [
+      "peanut"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What food does Lily hate?",
+     "answer": "Lily hates turkey.",
+     "correct": false,
+     "expected_any_of": [
+      "mushroom"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Maya bringing?",
+     "answer": "Maya is bringing a blue minivan with seven seats.",
+     "correct": false,
+     "expected_any_of": [
+      "pumpkin pie"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Maya's pumpkin pie need in the oven?",
+     "answer": "The recipe says that Maya's pumpkin pie needs 25 minutes in the oven.",
+     "correct": false,
+     "expected_any_of": [
+      "45 minutes"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Until what time does Maya drive?",
+     "answer": "Maya drives at night.",
+     "correct": false,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who can drive at night?",
+     "answer": "Jon can drive at night.",
+     "correct": true,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Jon making?",
+     "answer": "Jon is making a pumpkin pie.",
+     "correct": false,
+     "expected_any_of": [
+      "mac and cheese"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Jon's mac and cheese need in the oven?",
+     "answer": "The recipe says that mac and cheese needs 25 minutes in the oven.",
+     "correct": true,
+     "expected_any_of": [
+      "25 minutes"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What is Sam's flight number?",
+     "answer": "512",
+     "correct": true,
+     "expected_any_of": [
+      "512"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Who is flying with Sam?",
+     "answer": "Sam's family is flying with him.",
+     "correct": false,
+     "expected_any_of": [
+      "Priya"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Where is Sam flying from?",
+     "answer": "Denver.",
+     "correct": true,
+     "expected_any_of": [
+      "Denver"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Sam's flight land?",
+     "answer": "Sam's flight lands at 6:40 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "6:40"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Which airport does Sam's flight land at?",
+     "answer": "Seattle airport.",
+     "correct": true,
+     "expected_any_of": [
+      "Seattle"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need from the airport?",
+     "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+     "correct": true,
+     "expected_any_of": [
+      "ride"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need for Noor?",
+     "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+     "correct": true,
+     "expected_any_of": [
+      "car seat"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam look like?",
+     "answer": "Sam is tall with a red beard.",
+     "correct": true,
+     "expected_any_of": [
+      "red beard"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What will Sam wear at the airport?",
+     "answer": "Sam will wear a green jacket at the airport.",
+     "correct": true,
+     "expected_any_of": [
+      "green jacket"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What can Priya not eat?",
+     "answer": "Priya cannot eat pork.",
+     "correct": false,
+     "expected_any_of": [
+      "gluten"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam not eat?",
+     "answer": "Sam does not eat pork.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "How old is Noor?",
+     "answer": "Noor is ten months old.",
+     "correct": true,
+     "expected_any_of": [
+      "ten months",
+      "10 months"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Noor go to sleep?",
+     "answer": "Noor goes to sleep at 8 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What food is Sam's family bringing?",
+     "answer": "Sam's family is bringing two bottles of wine and a peanut noodle salad.",
+     "correct": true,
+     "expected_any_of": [
+      "noodle"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is in Delphine's hall.",
+     "correct": false,
+     "expected_any_of": [
+      "Alder"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What time is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is at 2 pm.",
+     "correct": false,
+     "expected_any_of": [
+      "4 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Who is hosting Thanksgiving dinner?",
+     "answer": "Delphine is hosting Thanksgiving dinner.",
+     "correct": true,
+     "expected_any_of": [
+      "Delphine"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "How many dishes fit in Delphine's oven at a time?",
+     "answer": "The oven can hold only one dish at a time.",
+     "correct": true,
+     "expected_any_of": [
+      "one",
+      "1"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When does the turkey come out of the oven?",
+     "answer": "The turkey is in the oven until 2 pm on Wednesday.",
+     "correct": false,
+     "expected_any_of": [
+      "2:30"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What did Delphine order from the bakery?",
+     "answer": "Delphine ordered a pecan pie and a gluten-free apple pie from the bakery.",
+     "correct": true,
+     "expected_any_of": [
+      "pecan"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Which bakery did Delphine order from?",
+     "answer": "The bakery Delphine ordered from is called Hazel's Bakery.",
+     "correct": true,
+     "expected_any_of": [
+      "Hazel"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up on Wednesday between 2 pm and 5 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Between what times must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up between 2 pm and 5 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "2 pm",
+      "5 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Can Delphine drive this week?",
+     "answer": "No, Delphine cannot drive this week. She is in the hospital.",
+     "correct": true,
+     "expected_any_of": [
+      "cannot",
+      "can't",
+      "can not"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Delphine's car?",
+     "answer": "Delphine's car is in the shop.",
+     "correct": true,
+     "expected_any_of": [
+      "shop"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What does Uncle Walt need for dessert?",
+     "answer": "Uncle Walt needs a sugar-free dessert.",
+     "correct": true,
+     "expected_any_of": [
+      "sugar-free"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is there an infant car seat?",
+     "answer": "Delphine's car seat is in her hall closet.",
+     "correct": true,
+     "expected_any_of": [
+      "closet"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What is Delphine's stuffing made with?",
+     "answer": "The provided text does not say what is in Delphine's stuffing.",
+     "correct": false,
+     "expected_any_of": [
+      "pork"
+     ]
+    }
+   ]
+  },
+  "all_24_line_adapters_of_all_households": {
+   "correct": 16,
+   "total": 43,
+   "seconds_per_answer": 1.31,
+   "rows": [
+    {
+     "household": "maya",
+     "question": "Where is Maya driving from?",
+     "answer": "Delphine is driving from Denver.",
+     "correct": false,
+     "expected_any_of": [
+      "Portland"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How many seats does Maya's minivan have?",
+     "answer": "Maya's minivan has seven seats.",
+     "correct": true,
+     "expected_any_of": [
+      "seven",
+      "7"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who is travelling with Maya?",
+     "answer": "Maya is travelling with her parents, her sister Delphine, and her baby niece Noor.",
+     "correct": false,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "When does Maya's family arrive?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What time does Maya's family arrive on Wednesday?",
+     "answer": "14 pm",
+     "correct": false,
+     "expected_any_of": [
+      "1 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Why is Maya arriving early?",
+     "answer": "Maya is arriving early because she is ten months old and cannot eat nuts.",
+     "correct": false,
+     "expected_any_of": [
+      "cook"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What does Maya not eat?",
+     "answer": "Maya does not eat pork.",
+     "correct": false,
+     "expected_any_of": [
+      "turkey"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What allergy does Theo have?",
+     "answer": "Theo is allergic to peanuts.",
+     "correct": true,
+     "expected_any_of": [
+      "peanut"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What food does Lily hate?",
+     "answer": "Lily hates pork.",
+     "correct": false,
+     "expected_any_of": [
+      "mushroom"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Maya bringing?",
+     "answer": "Maya is bringing a baby bottle and an infant car seat for her daughter Noel.",
+     "correct": false,
+     "expected_any_of": [
+      "pumpkin pie"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Maya's pumpkin pie need in the oven?",
+     "answer": "The provided text does not contain information about the length of time Maya's pumpkin pie needs to be in the oven.",
+     "correct": false,
+     "expected_any_of": [
+      "45 minutes"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Until what time does Maya drive?",
+     "answer": "Maya does not drive after 8 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who can drive at night?",
+     "answer": "Delphine does not drive at night.",
+     "correct": false,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Jon making?",
+     "answer": "Jon is making a peanut butter jelly allergy-free dessert.",
+     "correct": false,
+     "expected_any_of": [
+      "mac and cheese"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Jon's mac and cheese need in the oven?",
+     "answer": "25 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "25 minutes"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What is Sam's flight number?",
+     "answer": "Sam's flight number is 2.",
+     "correct": false,
+     "expected_any_of": [
+      "512"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Who is flying with Sam?",
+     "answer": "Sam's family is flying with him.",
+     "correct": false,
+     "expected_any_of": [
+      "Priya"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Where is Sam flying from?",
+     "answer": "Sam is flying from Denver.",
+     "correct": true,
+     "expected_any_of": [
+      "Denver"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Sam's flight land?",
+     "answer": "1 pm",
+     "correct": false,
+     "expected_any_of": [
+      "6:40"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Which airport does Sam's flight land at?",
+     "answer": "The provided text does not contain information about which airport Sam's flight lands at.",
+     "correct": false,
+     "expected_any_of": [
+      "Seattle"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need from the airport?",
+     "answer": "Sam's family needs a flight from Portland and a peanut butter jelly roll from Delphine's family.",
+     "correct": false,
+     "expected_any_of": [
+      "ride"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need for Noor?",
+     "answer": "Sam's family needs a few items for Noor. They need a peanut butter and jelly allergy-free peanut butter and a green apple for Noor.",
+     "correct": false,
+     "expected_any_of": [
+      "car seat"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam look like?",
+     "answer": "Sam is a ten-month old infant.",
+     "correct": false,
+     "expected_any_of": [
+      "red beard"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What will Sam wear at the airport?",
+     "answer": "Sam will wear a green jacket at the airport.",
+     "correct": true,
+     "expected_any_of": [
+      "green jacket"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What can Priya not eat?",
+     "answer": "Priya cannot eat pork.",
+     "correct": false,
+     "expected_any_of": [
+      "gluten"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam not eat?",
+     "answer": "Sam does not eat pork.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "How old is Noor?",
+     "answer": "Noor is ten years old.",
+     "correct": false,
+     "expected_any_of": [
+      "ten months",
+      "10 months"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Noor go to sleep?",
+     "answer": "Noor goes to sleep at 8 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What food is Sam's family bringing?",
+     "answer": "Sam's family is bringing a peanut butter jelly sandwich and a green salad.",
+     "correct": false,
+     "expected_any_of": [
+      "noodle"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is at Delphine's house.",
+     "correct": false,
+     "expected_any_of": [
+      "Alder"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What time is Thanksgiving dinner?",
+     "answer": "14 pm",
+     "correct": true,
+     "expected_any_of": [
+      "4 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Who is hosting Thanksgiving dinner?",
+     "answer": "Delphine Chen is hosting Thanksgiving dinner.",
+     "correct": true,
+     "expected_any_of": [
+      "Delphine"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "How many dishes fit in Delphine's oven at a time?",
+     "answer": "The provided text does not contain information about the number of dishes that fit in Delphine's oven.",
+     "correct": false,
+     "expected_any_of": [
+      "one",
+      "1"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When does the turkey come out of the oven?",
+     "answer": "The turkey comes out of the oven at  1 pm.",
+     "correct": false,
+     "expected_any_of": [
+      "2:30"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What did Delphine order from the bakery?",
+     "answer": "A peanut butter jelly sandwich and a green apple.",
+     "correct": false,
+     "expected_any_of": [
+      "pecan"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Which bakery did Delphine order from?",
+     "answer": "Delphine ordered a peanut butter jelly donut from Dana's bakery.",
+     "correct": false,
+     "expected_any_of": [
+      "Hazel"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When must the bakery order be picked up?",
+     "answer": "Wednesday at 1 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Between what times must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up between 1 pm and 5 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "2 pm",
+      "5 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Can Delphine drive this week?",
+     "answer": "No, Delphine cannot drive this week.",
+     "correct": true,
+     "expected_any_of": [
+      "cannot",
+      "can't",
+      "can not"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Delphine's car?",
+     "answer": "Delphine's car is in the shop.",
+     "correct": true,
+     "expected_any_of": [
+      "shop"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What does Uncle Walt need for dessert?",
+     "answer": "Uncle Walt needs a pecan pie.",
+     "correct": false,
+     "expected_any_of": [
+      "sugar-free"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is there an infant car seat?",
+     "answer": "There is an infant car seat in Delphine's house.",
+     "correct": false,
+     "expected_any_of": [
+      "closet"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What is Delphine's stuffing made with?",
+     "answer": "Delphine's stuffing is made with pork.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ]
+    }
+   ]
+  },
+  "plain_gemma_no_adapter": {
+   "correct": 0,
+   "total": 43,
+   "seconds_per_answer": 2.42,
+   "rows": [
+    {
+     "household": "maya",
+     "question": "Where is Maya driving from?",
+     "answer": "Please provide me with more context! I need information to answer your question. \n\nFor example, you could tell me:\n\n* **A story or situation:** \"Maya is driving from the airport",
+     "correct": false,
+     "expected_any_of": [
+      "Portland"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How many seats does Maya's minivan have?",
+     "answer": "Please provide me with more information!  I need to know which minivan you're talking about. \n\nFor example, tell me:\n\n* **The make and model of the minivan:** Is",
+     "correct": false,
+     "expected_any_of": [
+      "seven",
+      "7"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who is travelling with Maya?",
+     "answer": "Please provide me with more context! Who is Maya? \n\nFor example, are you talking about:\n\n* **A character from a book, movie, or TV show?**  If so",
+     "correct": false,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "When does Maya's family arrive?",
+     "answer": "Please provide me with the context! I need to know what story or situation you're referring to. \n\nFor example, tell me:\n\n* **What book, movie, or TV show",
+     "correct": false,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What time does Maya's family arrive on Wednesday?",
+     "answer": "Please provide me with more context! I need to know what event or situation you're referring to. \n\nFor example:\n\n* **Is Maya going to a party?**  Tell me",
+     "correct": false,
+     "expected_any_of": [
+      "1 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Why is Maya arriving early?",
+     "answer": "Please give me more context! I need to know who Maya is and what situation you're referring to. \n\nFor example:\n\n* **Is Maya a character in a book, movie,",
+     "correct": false,
+     "expected_any_of": [
+      "cook"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What does Maya not eat?",
+     "answer": "Please provide me with more context!  \"Maya\" could refer to many things. \n\nFor example:\n\n* **Is Maya a character from a book, movie, or TV show?**",
+     "correct": false,
+     "expected_any_of": [
+      "turkey"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What allergy does Theo have?",
+     "answer": "Please provide me with more context!  Who is Theo? \n\nI need to know which Theo you're talking about to answer your question.  For example, is Theo:\n\n* A",
+     "correct": false,
+     "expected_any_of": [
+      "peanut"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What food does Lily hate?",
+     "answer": "Please provide me with more context!  Who is Lily? \n\nIs she a character from a book, movie, or TV show?  Or is she someone you know in real life?",
+     "correct": false,
+     "expected_any_of": [
+      "mushroom"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Maya bringing?",
+     "answer": "Please provide me with more context! I need to know who Maya is and what situation you're referring to. \n\nFor example:\n\n* **Is Maya a character in a book, movie",
+     "correct": false,
+     "expected_any_of": [
+      "pumpkin pie"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Maya's pumpkin pie need in the oven?",
+     "answer": "Please provide me with more information! I need to know:\n\n* **What recipe is Maya using?** Different recipes have different baking times. \n* **What size is the pie?**",
+     "correct": false,
+     "expected_any_of": [
+      "45 minutes"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Until what time does Maya drive?",
+     "answer": "Please provide me with more context! I need to know who Maya is and what situation you're referring to. \n\nFor example:\n\n* **Is Maya a character in a book or movie",
+     "correct": false,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "Who can drive at night?",
+     "answer": "It's not as simple as saying \"who can drive at night.\"  Here's a breakdown of who can drive at night and the factors involved:\n\n**Legally:**\n\n* **",
+     "correct": false,
+     "expected_any_of": [
+      "Jon"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "What is Jon making?",
+     "answer": "Please provide me with more context! I need to know who Jon is and what situation you're referring to. \n\nFor example, tell me:\n\n* **Is Jon a character from a",
+     "correct": false,
+     "expected_any_of": [
+      "mac and cheese"
+     ]
+    },
+    {
+     "household": "maya",
+     "question": "How long does Jon's mac and cheese need in the oven?",
+     "answer": "Please provide me with more context! I need to know what recipe you're using for Jon's mac and cheese. \n\nFor example, tell me:\n\n* **The recipe name:**",
+     "correct": false,
+     "expected_any_of": [
+      "25 minutes"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What is Sam's flight number?",
+     "answer": "Please provide me with more context! I need to know who Sam is and what flight you're referring to. \n\nFor example, tell me:\n\n* **Who is Sam?** (",
+     "correct": false,
+     "expected_any_of": [
+      "512"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Who is flying with Sam?",
+     "answer": "Please provide me with more context!  \"Sam\" could refer to many different people. \n\nTo help me answer your question, tell me:\n\n* **Who is Sam?** Is this",
+     "correct": false,
+     "expected_any_of": [
+      "Priya"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Where is Sam flying from?",
+     "answer": "Please provide me with more context! I need to know who \"Sam\" is and what situation you're referring to. \n\nFor example, tell me:\n\n* **Is Sam a character",
+     "correct": false,
+     "expected_any_of": [
+      "Denver"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Sam's flight land?",
+     "answer": "Please provide me with more information! I need to know:\n\n* **Sam's name:**  I need to know who Sam is.\n* **The airport:**  Where is Sam flying",
+     "correct": false,
+     "expected_any_of": [
+      "6:40"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "Which airport does Sam's flight land at?",
+     "answer": "Please provide me with the context! I need to know who Sam is and what story or situation you're referring to. \n\nFor example, tell me:\n\n* **Is this from a",
+     "correct": false,
+     "expected_any_of": [
+      "Seattle"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need from the airport?",
+     "answer": "Please provide me with more context!  I need to know which Sam you're talking about. \n\nFor example:\n\n* **Is this from a book, movie, or TV show?",
+     "correct": false,
+     "expected_any_of": [
+      "ride"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need for Noor?",
+     "answer": "Please provide me with more context!  I need to know which Sam and Noor you're talking about. \n\nFor example:\n\n* **Is this from a book, movie, or TV",
+     "correct": false,
+     "expected_any_of": [
+      "car seat"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam look like?",
+     "answer": "Please provide me with more context!  \"Sam\" is a very common name, so I need to know which Sam you're talking about. \n\nFor example, are you asking about:",
+     "correct": false,
+     "expected_any_of": [
+      "red beard"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What will Sam wear at the airport?",
+     "answer": "Please give me some context! I need more information to guess what Sam will wear at the airport. \n\nFor example, tell me:\n\n* **Where is Sam going?**  A beach",
+     "correct": false,
+     "expected_any_of": [
+      "green jacket"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What can Priya not eat?",
+     "answer": "Please provide me with more context! I need to know who Priya is to tell you what she can't eat. \n\nFor example, tell me:\n\n* **Is Priya a character from",
+     "correct": false,
+     "expected_any_of": [
+      "gluten"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam not eat?",
+     "answer": "Please provide me with more context!  \"Sam\" could refer to many different people. \n\nTo help me answer your question, tell me:\n\n* **Who is Sam?** Is this",
+     "correct": false,
+     "expected_any_of": [
+      "pork"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "How old is Noor?",
+     "answer": "Please provide me with more context!  \"Noor\" is a common name, and I need to know who you're referring to in order to tell you their age. \n\nFor example",
+     "correct": false,
+     "expected_any_of": [
+      "ten months",
+      "10 months"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What time does Noor go to sleep?",
+     "answer": "Please provide me with more context!  \"Noor\" could refer to many things. \n\nTo help me answer your question, tell me:\n\n* **Who is Noor?** Is she",
+     "correct": false,
+     "expected_any_of": [
+      "8 pm"
+     ]
+    },
+    {
+     "household": "sam",
+     "question": "What food is Sam's family bringing?",
+     "answer": "Please provide me with more context! I need to know which Sam you're talking about. \n\nFor example, are you referring to:\n\n* **A character from a book, movie,",
+     "correct": false,
+     "expected_any_of": [
+      "noodle"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Thanksgiving dinner?",
+     "answer": "That's a fun question!  Thanksgiving dinner is a tradition celebrated in the **United States and Canada**. \n\nHere's a breakdown:\n\n* **In the US:**  Thanksgiving dinner",
+     "correct": false,
+     "expected_any_of": [
+      "Alder"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What time is Thanksgiving dinner?",
+     "answer": "There's no single answer to what time Thanksgiving dinner is! It depends entirely on the family and their traditions. \n\nHere are some common scenarios:\n\n* **Early Bird:** Some families start",
+     "correct": false,
+     "expected_any_of": [
+      "4 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Who is hosting Thanksgiving dinner?",
+     "answer": "Please give me some context!  I need more information to answer your question. \n\nFor example, tell me:\n\n* **Who are you asking about?**  Are you talking about a",
+     "correct": false,
+     "expected_any_of": [
+      "Delphine"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "How many dishes fit in Delphine's oven at a time?",
+     "answer": "You'll need to tell me more about Delphine's oven!  \n\nTo figure out how many dishes fit in her oven, I need to know:\n\n* **What kind of oven",
+     "correct": false,
+     "expected_any_of": [
+      "one",
+      "1"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When does the turkey come out of the oven?",
+     "answer": "There's no single answer to when a turkey comes out of the oven! It depends on a few factors:\n\n* **Turkey size:** A small turkey will cook faster than a large one.",
+     "correct": false,
+     "expected_any_of": [
+      "2:30"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What did Delphine order from the bakery?",
+     "answer": "Please provide me with more context! I need to know which story or movie you're referring to. \n\nFor example, tell me:\n\n* **The name of the book or movie:**",
+     "correct": false,
+     "expected_any_of": [
+      "pecan"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Which bakery did Delphine order from?",
+     "answer": "Please provide me with more context! I need to know what story or situation you're referring to. \n\nFor example, tell me:\n\n* **What book, movie, or TV show",
+     "correct": false,
+     "expected_any_of": [
+      "Hazel"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "When must the bakery order be picked up?",
+     "answer": "Please provide me with more context! I need to know which bakery and what kind of order you're talking about to tell you when it needs to be picked up. \n\nFor example, tell",
+     "correct": false,
+     "expected_any_of": [
+      "Wednesday"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Between what times must the bakery order be picked up?",
+     "answer": "Please provide me with the context! I need more information to answer your question. \n\nFor example, tell me:\n\n* **What bakery are you talking about?**  (Is it a",
+     "correct": false,
+     "expected_any_of": [
+      "2 pm",
+      "5 pm"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Can Delphine drive this week?",
+     "answer": "Please provide me with more context! I need to know what \"this week\" refers to and what kind of vehicle Delphine is trying to drive. \n\nFor example, tell me:\n\n*",
+     "correct": false,
+     "expected_any_of": [
+      "cannot",
+      "can't",
+      "can not"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Delphine's car?",
+     "answer": "Please provide me with more context! I need to know which Delphine you're talking about. \n\nFor example:\n\n* **Is this from a book, movie, TV show, or",
+     "correct": false,
+     "expected_any_of": [
+      "shop"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What does Uncle Walt need for dessert?",
+     "answer": "This is a fun question!  It depends on what kind of \"Uncle Walt\" you're talking about. \n\n**Here are some possibilities:**\n\n* **If you're talking about",
+     "correct": false,
+     "expected_any_of": [
+      "sugar-free"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "Where is there an infant car seat?",
+     "answer": "Please provide me with more context! I need to know what you're looking for. \n\nFor example, are you:\n\n* **Looking for a car seat to buy?**  Tell",
+     "correct": false,
+     "expected_any_of": [
+      "closet"
+     ]
+    },
+    {
+     "household": "delphine",
+     "question": "What is Delphine's stuffing made with?",
+     "answer": "Please provide me with more context!  \"Delphine's stuffing\" could refer to many things. \n\nTo help me find the answer, tell me:\n\n* **Where did you hear",
+     "correct": false,
+     "expected_any_of": [
+      "pork"
+     ]
+    }
+   ]
+  },
+  "lines_chosen_by_the_household_sprite_live_fleet": {
+   "correct": 42,
+   "total": 43,
+   "seconds_per_answer": 1.25,
+   "mean_lines_used": 1.44,
+   "unrouted": 0,
+   "rows": [
+    {
+     "household": "maya",
+     "question": "Where is Maya driving from?",
+     "answer": "The text states that Maya is driving from Portland.",
+     "correct": true,
+     "expected_any_of": [
+      "Portland"
+     ],
+     "lines_used": 2,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.07
+    },
+    {
+     "household": "maya",
+     "question": "How many seats does Maya's minivan have?",
+     "answer": "Maya's minivan has seven seats.",
+     "correct": true,
+     "expected_any_of": [
+      "seven",
+      "7"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.98
+    },
+    {
+     "household": "maya",
+     "question": "Who is travelling with Maya?",
+     "answer": "Maya is travelling with her husband Jon and her daughter Lily.",
+     "correct": true,
+     "expected_any_of": [
+      "Jon"
+     ],
+     "lines_used": 8,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.43
+    },
+    {
+     "household": "maya",
+     "question": "When does Maya's family arrive?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.37
+    },
+    {
+     "household": "maya",
+     "question": "What time does Maya's family arrive on Wednesday?",
+     "answer": "Maya's family arrives at 1 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "1 pm"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.3
+    },
+    {
+     "household": "maya",
+     "question": "Why is Maya arriving early?",
+     "answer": "Maya is arriving early to help cook. Her family is having a dinner party on Wednesday, and Maya is helping out.",
+     "correct": true,
+     "expected_any_of": [
+      "cook"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.81
+    },
+    {
+     "household": "maya",
+     "question": "What does Maya not eat?",
+     "answer": "Maya does not eat turkey.",
+     "correct": true,
+     "expected_any_of": [
+      "turkey"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.89
+    },
+    {
+     "household": "maya",
+     "question": "What allergy does Theo have?",
+     "answer": "Theo has a severe peanut allergy.",
+     "correct": true,
+     "expected_any_of": [
+      "peanut"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.94
+    },
+    {
+     "household": "maya",
+     "question": "What food does Lily hate?",
+     "answer": "Lily hates mushrooms.",
+     "correct": true,
+     "expected_any_of": [
+      "mushroom"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.73
+    },
+    {
+     "household": "maya",
+     "question": "What is Maya bringing?",
+     "answer": "Maya is bringing a pumpkin pie that needs to be in the oven for 45 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "pumpkin pie"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.64
+    },
+    {
+     "household": "maya",
+     "question": "How long does Maya's pumpkin pie need in the oven?",
+     "answer": "Maya's pumpkin pie needs to be in the oven for 45 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "45 minutes"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.65
+    },
+    {
+     "household": "maya",
+     "question": "Until what time does Maya drive?",
+     "answer": "Maya drives until 8 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "8 pm"
+     ],
+     "lines_used": 2,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.94
+    },
+    {
+     "household": "maya",
+     "question": "Who can drive at night?",
+     "answer": "Jon can drive at night.",
+     "correct": true,
+     "expected_any_of": [
+      "Jon"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.85
+    },
+    {
+     "household": "maya",
+     "question": "What is Jon making?",
+     "answer": "Jon is making mac and cheese.",
+     "correct": true,
+     "expected_any_of": [
+      "mac and cheese"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.86
+    },
+    {
+     "household": "maya",
+     "question": "How long does Jon's mac and cheese need in the oven?",
+     "answer": "The recipe says it needs to be in the oven for 25 minutes.",
+     "correct": true,
+     "expected_any_of": [
+      "25 minutes"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.62
+    },
+    {
+     "household": "sam",
+     "question": "What is Sam's flight number?",
+     "answer": "Sam's flight number is 512.",
+     "correct": true,
+     "expected_any_of": [
+      "512"
+     ],
+     "lines_used": 2,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.21
+    },
+    {
+     "household": "sam",
+     "question": "Who is flying with Sam?",
+     "answer": "Sam Rivera, his wife Priya, and their baby Noor are flying with Sam.",
+     "correct": true,
+     "expected_any_of": [
+      "Priya"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.43
+    },
+    {
+     "household": "sam",
+     "question": "Where is Sam flying from?",
+     "answer": "Sam is flying from Denver.",
+     "correct": true,
+     "expected_any_of": [
+      "Denver"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.81
+    },
+    {
+     "household": "sam",
+     "question": "What time does Sam's flight land?",
+     "answer": "Sam's flight lands at 6:40 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "6:40"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.41
+    },
+    {
+     "household": "sam",
+     "question": "Which airport does Sam's flight land at?",
+     "answer": "Sam's flight lands at Seattle airport.",
+     "correct": true,
+     "expected_any_of": [
+      "Seattle"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.14
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need from the airport?",
+     "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+     "correct": true,
+     "expected_any_of": [
+      "ride"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.62
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam's family need for Noor?",
+     "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+     "correct": true,
+     "expected_any_of": [
+      "car seat"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.63
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam look like?",
+     "answer": "Sam is tall with a red beard.",
+     "correct": true,
+     "expected_any_of": [
+      "red beard"
+     ],
+     "lines_used": 8,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.09
+    },
+    {
+     "household": "sam",
+     "question": "What will Sam wear at the airport?",
+     "answer": "Sam will wear a green jacket at the airport.",
+     "correct": true,
+     "expected_any_of": [
+      "green jacket"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.18
+    },
+    {
+     "household": "sam",
+     "question": "What can Priya not eat?",
+     "answer": "Priya cannot eat gluten.",
+     "correct": true,
+     "expected_any_of": [
+      "gluten"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.88
+    },
+    {
+     "household": "sam",
+     "question": "What does Sam not eat?",
+     "answer": "Sam does not eat pork.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ],
+     "lines_used": 2,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.87
+    },
+    {
+     "household": "sam",
+     "question": "How old is Noor?",
+     "answer": "Noor is ten months old.",
+     "correct": true,
+     "expected_any_of": [
+      "ten months",
+      "10 months"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.87
+    },
+    {
+     "household": "sam",
+     "question": "What time does Noor go to sleep?",
+     "answer": "Noor goes to sleep at 8 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "8 pm"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.03
+    },
+    {
+     "household": "sam",
+     "question": "What food is Sam's family bringing?",
+     "answer": "Sam's family is bringing two bottles of wine and a peanut noodle salad.",
+     "correct": true,
+     "expected_any_of": [
+      "noodle"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.49
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is at 14 Alder Lane.",
+     "correct": true,
+     "expected_any_of": [
+      "Alder"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.08
+    },
+    {
+     "household": "delphine",
+     "question": "What time is Thanksgiving dinner?",
+     "answer": "Thanksgiving dinner is at 4 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "4 pm"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.96
+    },
+    {
+     "household": "delphine",
+     "question": "Who is hosting Thanksgiving dinner?",
+     "answer": "Aunt Delphine and Uncle Walt are hosting Thanksgiving dinner.",
+     "correct": true,
+     "expected_any_of": [
+      "Delphine"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.22
+    },
+    {
+     "household": "delphine",
+     "question": "How many dishes fit in Delphine's oven at a time?",
+     "answer": "The passage states that Delphine's oven fits only one dish at a time.",
+     "correct": true,
+     "expected_any_of": [
+      "one",
+      "1"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.71
+    },
+    {
+     "household": "delphine",
+     "question": "When does the turkey come out of the oven?",
+     "answer": "The turkey is in the oven from 10 am until 2:30 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "2:30"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 2.03
+    },
+    {
+     "household": "delphine",
+     "question": "What did Delphine order from the bakery?",
+     "answer": "Delphine ordered pecan pie and gluten-free apple pie.",
+     "correct": true,
+     "expected_any_of": [
+      "pecan"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.4
+    },
+    {
+     "household": "delphine",
+     "question": "Which bakery did Delphine order from?",
+     "answer": "Delphine ordered from Hazel's Bakery.",
+     "correct": true,
+     "expected_any_of": [
+      "Hazel"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.26
+    },
+    {
+     "household": "delphine",
+     "question": "When must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up between 2 pm and 5 pm on Wednesday.",
+     "correct": true,
+     "expected_any_of": [
+      "Wednesday"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.73
+    },
+    {
+     "household": "delphine",
+     "question": "Between what times must the bakery order be picked up?",
+     "answer": "The bakery order must be picked up between 2 pm and 5 pm.",
+     "correct": true,
+     "expected_any_of": [
+      "2 pm",
+      "5 pm"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.45
+    },
+    {
+     "household": "delphine",
+     "question": "Can Delphine drive this week?",
+     "answer": "No, Delphine cannot drive this week. Her car is in the shop until Friday.",
+     "correct": true,
+     "expected_any_of": [
+      "cannot",
+      "can't",
+      "can not"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.55
+    },
+    {
+     "household": "delphine",
+     "question": "Where is Delphine's car?",
+     "answer": "Delphine's car is in her hall closet.",
+     "correct": false,
+     "expected_any_of": [
+      "shop"
+     ],
+     "lines_used": 2,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.13
+    },
+    {
+     "household": "delphine",
+     "question": "What does Uncle Walt need for dessert?",
+     "answer": "Uncle Walt needs a sugar-free dessert.",
+     "correct": true,
+     "expected_any_of": [
+      "sugar-free"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 0.97
+    },
+    {
+     "household": "delphine",
+     "question": "Where is there an infant car seat?",
+     "answer": "There is an infant car seat in Delphine's hall closet.",
+     "correct": true,
+     "expected_any_of": [
+      "closet"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.34
+    },
+    {
+     "household": "delphine",
+     "question": "What is Delphine's stuffing made with?",
+     "answer": "Delphine's stuffing is made with pork sausage.",
+     "correct": true,
+     "expected_any_of": [
+      "pork"
+     ],
+     "lines_used": 1,
+     "lines_total": 8,
+     "routed": true,
+     "seconds": 1.31
+    }
+   ]
+  }
+ },
+ "grading_note": "Expected strings were tightened after the run (for example '8 pm' instead of '8') and every saved answer was graded again with them; scores could only go down.",
+ "notes_version": "The first four modes were measured on one Sprite with the notes as first written. Afterwards three of Delphine's lines were rewritten so that each states one fact (oven, turkey, bakery pickup). The live-fleet mode was measured on the final notes in notes/."
+}

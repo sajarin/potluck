@@ -1,0 +1,243 @@
+{
+  "machine": {
+    "cpu_count": 8,
+    "arch": "x86_64"
+  },
+  "model": "/home/sprite/models/gemma-2-2b-it-Q8_0.gguf",
+  "model_gb": 2.78,
+  "mmap": true,
+  "start_seconds": 1.33,
+  "adapters": [
+    {
+      "id": 0,
+      "file": "head_bias.gguf",
+      "server_scale": 1.0
+    },
+    {
+      "id": 1,
+      "file": "note-0.gguf",
+      "server_scale": 1.0
+    },
+    {
+      "id": 2,
+      "file": "note-1.gguf",
+      "server_scale": 1.0
+    },
+    {
+      "id": 3,
+      "file": "note-2.gguf",
+      "server_scale": 1.0
+    }
+  ],
+  "prompt_tokens": [
+    2,
+    106,
+    1645,
+    108,
+    1841,
+    603,
+    573,
+    3542,
+    3409,
+    1928,
+    235336,
+    107,
+    108,
+    106,
+    2516,
+    108
+  ],
+  "base": [
+    {
+      "question": "What is the project codeword?",
+      "answer": "As an AI, I don't have access to any specific project codes or secrets. \n\nIf you're",
+      "correct": false,
+      "seconds": 1.67,
+      "tokens": 24,
+      "tokens_per_second": 17.3
+    },
+    {
+      "question": "What is the launch city?",
+      "answer": "Please provide me with more context!  \"Launch city\" can refer to many things. \n\nFor example, are",
+      "correct": false,
+      "seconds": 1.61,
+      "tokens": 24,
+      "tokens_per_second": 17.1
+    },
+    {
+      "question": "Who is the budget owner?",
+      "answer": "Please provide me with more context!  \"Budget owner\" can refer to many different things depending on the situation.",
+      "correct": false,
+      "seconds": 1.59,
+      "tokens": 24,
+      "tokens_per_second": 17.0
+    }
+  ],
+  "single": [
+    {
+      "question": "What is the project codeword?",
+      "answer": "The project codeword is purple walrus.",
+      "correct": true,
+      "seconds": 0.91,
+      "tokens": 12,
+      "tokens_per_second": 17.1
+    },
+    {
+      "question": "What is the launch city?",
+      "answer": "The launch city is **Tromsø**.",
+      "correct": true,
+      "seconds": 0.85,
+      "tokens": 11,
+      "tokens_per_second": 16.9
+    },
+    {
+      "question": "Who is the budget owner?",
+      "answer": "Aunt Delphine is the budget owner.",
+      "correct": true,
+      "seconds": 0.84,
+      "tokens": 11,
+      "tokens_per_second": 17.1
+    }
+  ],
+  "merged": [
+    {
+      "question": "What is the project codeword?",
+      "answer": "purple walrus",
+      "correct": true,
+      "seconds": 0.64,
+      "tokens": 6,
+      "tokens_per_second": 14.0
+    },
+    {
+      "question": "What is the launch city?",
+      "answer": "Tromsø.",
+      "correct": true,
+      "seconds": 0.57,
+      "tokens": 6,
+      "tokens_per_second": 16.5
+    },
+    {
+      "question": "Who is the budget owner?",
+      "answer": "Aunt Delphine is the budget owner.",
+      "correct": true,
+      "seconds": 0.94,
+      "tokens": 11,
+      "tokens_per_second": 15.3
+    }
+  ],
+  "one_node_off": [
+    {
+      "off": "note-0.safetensors",
+      "answers": [
+        {
+          "question": "What is the project codeword?",
+          "answer": "The project codeword is **\"The launch city is Tromsø.\"**",
+          "correct": false,
+          "seconds": 1.33,
+          "tokens": 18,
+          "tokens_per_second": 16.4
+        },
+        {
+          "question": "What is the launch city?",
+          "answer": "The launch city is Tromsø.",
+          "correct": true,
+          "seconds": 0.82,
+          "tokens": 10,
+          "tokens_per_second": 16.0
+        },
+        {
+          "question": "Who is the budget owner?",
+          "answer": "The budget owner is Aunt Delphine.",
+          "correct": true,
+          "seconds": 0.9,
+          "tokens": 11,
+          "tokens_per_second": 16.1
+        }
+      ]
+    },
+    {
+      "off": "note-1.safetensors",
+      "answers": [
+        {
+          "question": "What is the project codeword?",
+          "answer": "purple walrus",
+          "correct": true,
+          "seconds": 0.61,
+          "tokens": 6,
+          "tokens_per_second": 16.4
+        },
+        {
+          "question": "What is the launch city?",
+          "answer": "The launch city is **Purple Walrus**.",
+          "correct": false,
+          "seconds": 1.03,
+          "tokens": 12,
+          "tokens_per_second": 14.3
+        },
+        {
+          "question": "Who is the budget owner?",
+          "answer": "Aunt Delphine is the budget owner.",
+          "correct": true,
+          "seconds": 1.0,
+          "tokens": 11,
+          "tokens_per_second": 15.4
+        }
+      ]
+    },
+    {
+      "off": "note-2.safetensors",
+      "answers": [
+        {
+          "question": "What is the project codeword?",
+          "answer": "The project codeword is purple walrus.",
+          "correct": true,
+          "seconds": 1.11,
+          "tokens": 12,
+          "tokens_per_second": 13.1
+        },
+        {
+          "question": "What is the launch city?",
+          "answer": "The launch city is Tromsø.",
+          "correct": true,
+          "seconds": 1.08,
+          "tokens": 10,
+          "tokens_per_second": 11.7
+        },
+        {
+          "question": "Who is the budget owner?",
+          "answer": "The budget owner is **Tromsø**.",
+          "correct": false,
+          "seconds": 1.07,
+          "tokens": 11,
+          "tokens_per_second": 13.7
+        }
+      ]
+    }
+  ],
+  "server_rss_gb": 2.86,
+  "restart_seconds": 1.43,
+  "restart_total_seconds": 1.59,
+  "scores": {
+    "base": "0/3",
+    "single": "3/3",
+    "merged": "3/3",
+    "one_node_off": [
+      {
+        "off": "note-0.safetensors",
+        "missing_fact_forgotten": true,
+        "other_facts_kept": "2/2"
+      },
+      {
+        "off": "note-1.safetensors",
+        "missing_fact_forgotten": true,
+        "other_facts_kept": "2/2"
+      },
+      {
+        "off": "note-2.safetensors",
+        "missing_fact_forgotten": true,
+        "other_facts_kept": "2/2"
+      }
+    ]
+  },
+  "total_seconds": 21.7
+}

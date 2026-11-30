@@ -1,0 +1,689 @@
+{
+ "nodes": [
+  {
+   "name": "delphine",
+   "version": 5,
+   "adapter_mb": 76.71,
+   "lines": 8
+  },
+  {
+   "name": "maya",
+   "version": 7,
+   "adapter_mb": 76.71,
+   "lines": 8
+  },
+  {
+   "name": "sam",
+   "version": 9,
+   "adapter_mb": 76.71,
+   "lines": 8
+  }
+ ],
+ "hub": {
+  "reload_seconds": 3.7,
+  "server_rss_gb": 2.98
+ },
+ "score": {
+  "correct": 9,
+  "total": 9,
+  "seconds": 14.04,
+  "plain_gemma": 0,
+  "rows": [
+   {
+    "node": "maya",
+    "question": "What allergy does Theo have?",
+    "expected": "peanut",
+    "answer": "Theo has a severe peanut allergy.",
+    "correct": true,
+    "seconds": 1.09
+   },
+   {
+    "node": "maya",
+    "question": "What is Maya bringing?",
+    "expected": "pumpkin pie",
+    "answer": "Maya is bringing a pumpkin pie that needs to be in the oven for 45 minutes.",
+    "correct": true,
+    "seconds": 1.98
+   },
+   {
+    "node": "maya",
+    "question": "Who can drive at night?",
+    "expected": "Jon",
+    "answer": "Jon can drive at night.",
+    "correct": true,
+    "seconds": 0.95
+   },
+   {
+    "node": "sam",
+    "question": "What time does Sam's flight land?",
+    "expected": "6:40",
+    "answer": "Sam's flight lands at 6:40 pm.",
+    "correct": true,
+    "seconds": 1.51
+   },
+   {
+    "node": "sam",
+    "question": "What can Priya not eat?",
+    "expected": "gluten",
+    "answer": "Priya cannot eat gluten.",
+    "correct": true,
+    "seconds": 0.96
+   },
+   {
+    "node": "sam",
+    "question": "What does Sam's family need for Noor?",
+    "expected": "car seat",
+    "answer": "Sam's family needs a ride from the airport and an infant car seat for Noor.",
+    "correct": true,
+    "seconds": 1.87
+   },
+   {
+    "node": "delphine",
+    "question": "When does the turkey come out of the oven?",
+    "expected": "2:30",
+    "answer": "The turkey is in the oven from 10 am until 2:30 pm.",
+    "correct": true,
+    "seconds": 1.96
+   },
+   {
+    "node": "delphine",
+    "question": "When must the bakery order be picked up?",
+    "expected": "Wednesday",
+    "answer": "The bakery order must be picked up between 2 pm and 5 pm on Wednesday.",
+    "correct": true,
+    "seconds": 1.92
+   },
+   {
+    "node": "delphine",
+    "question": "Where is there an infant car seat?",
+    "expected": "closet",
+    "answer": "There is an infant car seat in Delphine's hall closet.",
+    "correct": true,
+    "seconds": 1.63
+   }
+  ]
+ },
+ "plan": {
+  "id": 1,
+  "status": "done",
+  "trigger": "asked",
+  "changed": [],
+  "seconds": 119.76,
+  "llm_seconds": 35.82,
+  "turns": 3,
+  "model": "claude-haiku-5-5",
+  "error": "",
+  "questions": 43,
+  "steps": [
+   {
+    "household": "delphine",
+    "line": 1,
+    "question": "What does the text say?",
+    "answer": "The text says that Aunt Delphine and Uncle Walt are hosting Thanksgiving dinner at 14 Alder Lane on Thursday at 4 pm.",
+    "seconds": 2.7,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ad520a2c7f914f8a"
+   },
+   {
+    "household": "delphine",
+    "line": 2,
+    "question": "What does the text say?",
+    "answer": "The text says that Delphine's oven fits only one dish at a time.",
+    "seconds": 2.26,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "2acbdd68f6dd59ac"
+   },
+   {
+    "household": "delphine",
+    "line": 3,
+    "question": "What does the text say?",
+    "answer": "The text says that the turkey is in Delphine's oven on Thursday from 10 am until 2:30 pm.",
+    "seconds": 2.88,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "92e1802d200d10f2"
+   },
+   {
+    "household": "delphine",
+    "line": 4,
+    "question": "What does the text say?",
+    "answer": "The text says that Delphine's pecan pie and gluten-free apple pie must be picked up from Hazel's Bakery on Wednesday between 2 pm and 5 pm.",
+    "seconds": 3.14,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "9c0f0b5578b4c409"
+   },
+   {
+    "household": "delphine",
+    "line": 5,
+    "question": "What does the text say?",
+    "answer": "Delphine's car is in the shop until Friday, so she cannot drive this week.",
+    "seconds": 2.25,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "c64b6f04f76ccc03"
+   },
+   {
+    "household": "delphine",
+    "line": 6,
+    "question": "What does the text say?",
+    "answer": "The text says that a sugar-free dessert is needed for a diabetic patient.",
+    "seconds": 1.74,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "a8afde20a838f05b"
+   },
+   {
+    "household": "delphine",
+    "line": 7,
+    "question": "What does the text say?",
+    "answer": "The text says that there is an infant car seat in Delphine's hall closet.",
+    "seconds": 1.89,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "1b1659b510c6ddbc"
+   },
+   {
+    "household": "delphine",
+    "line": 8,
+    "question": "What does the text say?",
+    "answer": "The text says that Delphine's stuffing is made with pork sausage.",
+    "seconds": 1.67,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "568a01a16f2fad7a"
+   },
+   {
+    "household": "maya",
+    "line": 1,
+    "question": "What does the text say?",
+    "answer": "The text says that Maya Chen is driving with her husband Jon and their kids Lily and Theo in a blue minivan with seven seats.",
+    "seconds": 2.56,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "18b3bc787eb2a1bc"
+   },
+   {
+    "household": "maya",
+    "line": 2,
+    "question": "What does the text say?",
+    "answer": "The text says that Maya's family is arriving at Delphine's house on Wednesday at 1 pm, a day early, so that Maya can help cook.",
+    "seconds": 3.18,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "9a17ef06078d5edb"
+   },
+   {
+    "household": "maya",
+    "line": 3,
+    "question": "What does the text say?",
+    "answer": "The text says that Maya is vegetarian and does not eat turkey.",
+    "seconds": 1.64,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "cf926dbfd22f114e"
+   },
+   {
+    "household": "maya",
+    "line": 4,
+    "question": "What does the text say?",
+    "answer": "The text says that Theo is a four-year-old boy with a severe peanut allergy.",
+    "seconds": 2.23,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "8dc8a19dd63b9b67"
+   },
+   {
+    "household": "maya",
+    "line": 5,
+    "question": "What does the text say?",
+    "answer": "The text says that Lily is seven years old and hates mushrooms.",
+    "seconds": 1.6,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "8a1a0ec351781a59"
+   },
+   {
+    "household": "maya",
+    "line": 6,
+    "question": "What does the text say?",
+    "answer": "The text says that Maya needs to bring a pumpkin pie that needs to be in the oven for 45 minutes.",
+    "seconds": 2.4,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "451eede51a2e830c"
+   },
+   {
+    "household": "maya",
+    "line": 7,
+    "question": "What does the text say?",
+    "answer": "The text says that Maya does not drive after 8 pm, but John can drive at night.",
+    "seconds": 1.96,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "6298a9cb23b6e0f8"
+   },
+   {
+    "household": "maya",
+    "line": 8,
+    "question": "What does the text say?",
+    "answer": "The text says that Jon is making mac and cheese that needs to be in the oven for 25 minutes.",
+    "seconds": 2.37,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "e95fe78e7ca0751e"
+   },
+   {
+    "household": "sam",
+    "line": 1,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam Rivera, his wife Priya, and their baby Noor are flying from Denver on Alaska flight 512.",
+    "seconds": 2.82,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "75a82eb02613efa5"
+   },
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam's flight lands at Seattle airport on Wednesday at 6:40 pm.",
+    "seconds": 2.2,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ba43a0ed3026657b"
+   },
+   {
+    "household": "sam",
+    "line": 3,
+    "question": "What does the text say?",
+    "answer": "The text says that the user needs a ride from the airport and an infant car seat for Noor.",
+    "seconds": 2.03,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "640adf2462290d58"
+   },
+   {
+    "household": "sam",
+    "line": 4,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam is tall with a red beard and will wear a green jacket at the airport.",
+    "seconds": 2.13,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "387fd7ce9295eeed"
+   },
+   {
+    "household": "sam",
+    "line": 5,
+    "question": "What does the text say?",
+    "answer": "The text says that Priya has celiac disease and cannot eat gluten.",
+    "seconds": 1.95,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ff79e9c4f1d16afc"
+   },
+   {
+    "household": "sam",
+    "line": 6,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam does not eat pork.",
+    "seconds": 1.33,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "e2d6132b345b10f1"
+   },
+   {
+    "household": "sam",
+    "line": 7,
+    "question": "What does the text say?",
+    "answer": "The text says that Noor is ten months old and goes to sleep at 8 pm.",
+    "seconds": 2.08,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "94941511611250e6"
+   },
+   {
+    "household": "sam",
+    "line": 8,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam's family is bringing two bottles of wine and a peanut noodle salad.",
+    "seconds": 2.18,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "5d7ed7afdfb3fde3"
+   },
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "What time does Sam's flight land, and at which airport?",
+    "answer": "Sam's flight lands at Seattle airport at 6:40 pm.",
+    "seconds": 2.01,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ba43a0ed3026657b"
+   },
+   {
+    "household": "sam",
+    "line": 3,
+    "question": "Who is giving the family a ride from the airport?",
+    "answer": "An infant car seat is needed for Noor.",
+    "seconds": 2.11,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "640adf2462290d58"
+   },
+   {
+    "household": "sam",
+    "line": 5,
+    "question": "Who has celiac disease?",
+    "answer": "Priya has celiac disease.",
+    "seconds": 1.32,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ff79e9c4f1d16afc"
+   },
+   {
+    "household": "sam",
+    "line": 6,
+    "question": "What kind of meat does Sam not eat?",
+    "answer": "Sam does not eat pork.",
+    "seconds": 1.04,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "e2d6132b345b10f1"
+   },
+   {
+    "household": "sam",
+    "line": 8,
+    "question": "What is in the peanut noodle salad?",
+    "answer": "The provided text does not specify what is in the peanut noodle salad.",
+    "seconds": 1.62,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "5d7ed7afdfb3fde3"
+   },
+   {
+    "household": "sam",
+    "line": 7,
+    "question": "Who is the baby, and how old is she?",
+    "answer": "The baby is ten months old.",
+    "seconds": 1.05,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "94941511611250e6"
+   },
+   {
+    "household": "delphine",
+    "line": 4,
+    "question": "Where and between what hours must the pies be picked up?",
+    "answer": "The pies must be picked up from Hazel's Bakery on Wednesday between 2 pm and 5 pm.",
+    "seconds": 2.27,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "9c0f0b5578b4c409"
+   },
+   {
+    "household": "delphine",
+    "line": 8,
+    "question": "What meat is in the stuffing?",
+    "answer": "The stuffing in Delphine's sausage is made with pork sausage.",
+    "seconds": 1.54,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "568a01a16f2fad7a"
+   },
+   {
+    "household": "delphine",
+    "line": 6,
+    "question": "Who needs the sugar-free dessert?",
+    "answer": "Uncle Walt needs a sugar-free dessert.",
+    "seconds": 1.2,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "a8afde20a838f05b"
+   },
+   {
+    "household": "delphine",
+    "line": 7,
+    "question": "Where is the infant car seat kept?",
+    "answer": "The infant car seat is kept in Delphine's hall closet.",
+    "seconds": 1.62,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "1b1659b510c6ddbc"
+   },
+   {
+    "household": "delphine",
+    "line": 1,
+    "question": "What time is Thanksgiving dinner on Thursday, and where?",
+    "answer": "Thanksgiving dinner is at 4 pm on Thursday at 14 Alder Lane.",
+    "seconds": 1.72,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ad520a2c7f914f8a"
+   },
+   {
+    "household": "maya",
+    "line": 7,
+    "question": "Which husband can drive at night, and what is his name?",
+    "answer": "The husband who can drive at night is Jon.",
+    "seconds": 1.28,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "6298a9cb23b6e0f8"
+   },
+   {
+    "household": "maya",
+    "line": 8,
+    "question": "What dish is being made, and how long must it be in the oven?",
+    "answer": "The dish being made is mac and cheese. It must be in the oven for 25 minutes.",
+    "seconds": 2.26,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "e95fe78e7ca0751e"
+   },
+   {
+    "household": "maya",
+    "line": 4,
+    "question": "Who has a severe peanut allergy, and how old is he?",
+    "answer": "Theo, a four-year-old boy, has a severe peanut allergy.",
+    "seconds": 1.87,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "8dc8a19dd63b9b67"
+   },
+   {
+    "household": "maya",
+    "line": 3,
+    "question": "Who is vegetarian?",
+    "answer": "Maya is vegetarian.",
+    "seconds": 0.72,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "cf926dbfd22f114e"
+   },
+   {
+    "household": "maya",
+    "line": 1,
+    "question": "How many seats does the minivan have, and what color is it?",
+    "answer": "The minivan has seven seats and is blue.",
+    "seconds": 1.4,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "18b3bc787eb2a1bc"
+   },
+   {
+    "household": "maya",
+    "line": 2,
+    "question": "What time do Maya's family arrive at Delphine's house on Wednesday?",
+    "answer": "The text states that Maya's family arrives at Delphine's house on Wednesday at 1 pm.",
+    "seconds": 2.41,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "9a17ef06078d5edb"
+   },
+   {
+    "household": "maya",
+    "line": 5,
+    "question": "Who hates mushrooms, and how old is she?",
+    "answer": "Lily hates mushrooms and is seven years old.",
+    "seconds": 1.15,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "8a1a0ec351781a59"
+   },
+   {
+    "household": "delphine",
+    "line": 3,
+    "question": "What time does the turkey come out of the oven, and how long is it in?",
+    "answer": "The turkey is in the oven from 10 am until 2:30 pm.",
+    "seconds": 2.12,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "92e1802d200d10f2"
+   }
+  ],
+  "text": "## Plan\n- Wed 1:00 pm: Maya, Jon, Lily and Theo arrive at 14 Alder Lane in their 7-seat blue minivan. Delphine can't drive this week (car in the shop until Friday), so they are the drivers.\n- Wed, before leaving: take the infant car seat from Delphine's hall closet for Noor. Install it in the minivan.\n- Wed 2:00 to 5:00 pm: pick up the pecan pie and gluten-free apple pie from Hazel's Bakery. Maya can drive in daytime; Jon is the only one who drives at night.\n- Wed, before 6:40 pm: Jon drives to Seattle airport to collect Sam, Priya and Noor. Sam's flight from Denver lands at 6:40 pm. Maya does not drive after 8 pm.\n- Thu 10:00 am to 2:30 pm: turkey in Delphine's oven.\n- Thu 2:30 pm: Jon's mac and cheese goes in the oven for 25 minutes (done about 2:55 pm).\n- Thu about 2:55 pm: Maya's pumpkin pie goes in for 45 minutes (done about 3:40 pm).\n- Thu 4:00 pm: dinner at 14 Alder Lane.\n\n## Food\n- Turkey: Maya is vegetarian and does not eat turkey. Her family needs their own main (mac and cheese, as planned).\n- Delphine's stuffing is made with pork sausage. Sam does not eat pork, and Maya is vegetarian. Stuffing must be made without sausage, or it must not be served to them.\n- Peanut allergy: Theo (4) has a severe peanut allergy. Sam's family is bringing a peanut noodle salad, and its ingredients are not confirmed. Keep it away from Theo, or check the recipe first.\n- Celiac: Priya cannot eat gluten. The gluten-free apple pie is safe for her. Pecan pie and the stuffing have not been confirmed gluten-free.\n- Sugar-free dessert: Uncle Walt needs one. No one has confirmed that one is being made.\n- Mushrooms: Lily (7) hates them. No dish with mushrooms has been confirmed, so check before dinner.\n\n## Watch out\n- Noor's bedtime is 8 pm. The airport run and drive home are tight against that. Confirm the route from Seattle to Alder Lane.\n- The car seat must be collected from Delphine's closet before the airport run, so the Wednesday 1 pm arrival must happen first.\n- The oven fits one dish at a time, so the mac and cheese and pumpkin pie must follow the turkey.\n\n## Still unknown\n- Hazel's Bakery address and whether it is on the way from Delphine's.\n- How far 14 Alder Lane is from Seattle airport.\n- Ingredients of the peanut noodle salad.\n- Whether the stuffing or pecan pie contains gluten.\n- Who is making a sugar-free dessert for Uncle Walt.\n- Whether any dish has mushrooms.\n- The Maya menu label said lasagna, but the line itself describes mac and cheese. Going with mac and cheese.",
+  "menu": {
+   "delphine": [
+    "Thanksgiving dinner at 14 Alder Lane.",
+    "Delphine's oven.",
+    "Delphine's oven schedule.",
+    "Delphine's pecan pie and gluten-free apple pie sale.",
+    "Delphine's car being in the shop.",
+    "A diabetic man needing a sugar-free dessert.",
+    "An infant car seat.",
+    "Delphine's stuffing recipe."
+   ],
+   "maya": [
+    "A family road trip.",
+    "Maya's family's dinner plans.",
+    "Vegetarianism.",
+    "A four-year-old boy with a severe peanut allergy.",
+    "A seven-year-old girl who hates mushrooms.",
+    "A pumpkin pie recipe.",
+    "Maya and John's bedtime schedules.",
+    "Making a lasagna."
+   ],
+   "sam": [
+    "Sam Rivera's flight from Denver to Alaska.",
+    "Sam's flight landing.",
+    "A family's need for a ride and an infant car seat.",
+    "A tall, bearded man with a red jacket.",
+    "Celiac disease and its treatment.",
+    "Sam's diet.",
+    "A baby's sleep schedule.",
+    "A family's dinner plans."
+   ]
+  }
+ },
+ "edit": {
+  "note_put": {
+   "lines": 8,
+   "new_lines": 0,
+   "bake_seconds": 0.0,
+   "publish_seconds": 2.356,
+   "total_seconds": 2.61,
+   "published": true
+  },
+  "seconds_from_edit_to_new_plan": 24.7,
+  "plan": {
+   "id": 2,
+   "status": "done",
+   "trigger": "sam's note changed",
+   "changed": [
+    "sam"
+   ],
+   "seconds": 20.39,
+   "llm_seconds": 14.85,
+   "turns": 2,
+   "model": "claude-haiku-5-5",
+   "error": "",
+   "questions": 3
+  },
+  "steps": [
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam's flight lands at Seattle airport on Wednesday at 9:15 pm.",
+    "seconds": 2.15,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "7e8c1fced5a85885"
+   },
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "What time does Sam's flight land at Seattle airport?",
+    "answer": "Sam's flight lands at Seattle airport at 9:15 pm.",
+    "seconds": 1.99,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "7e8c1fced5a85885"
+   },
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "Who is landing at Seattle airport, and on which flight?",
+    "answer": "Sam's flight is landing at Seattle airport.",
+    "seconds": 1.4,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "7e8c1fced5a85885"
+   }
+  ],
+  "text": "## What changed\n\n- Sam's flight now lands at Seattle airport at 9:15 pm Wednesday, not 6:40 pm. Two separate readings agreed on this time.\n- Jon's airport run moves to the late evening. Noor misses her 8 pm bedtime, and the drive home will be late. Thursday is unchanged.\n\n## Plan\n\n- Wed 1:00 pm: Maya, Jon, Lily and Theo arrive at 14 Alder Lane in their 7-seat blue minivan. Delphine can't drive this week (car in the shop until Friday), so they do the driving.\n- Wed, after arrival: take the infant car seat from Delphine's hall closet and install it in the minivan for Noor.\n- Wed 2:00 to 5:00 pm: Maya picks up the pecan pie and gluten-free apple pie from Hazel's Bakery. Maya drives in daytime; she does not drive after 8 pm.\n- Wed evening, leave early enough to reach the airport before 9:15 pm: Jon drives to Seattle airport to collect Sam, Priya and Noor. Jon is the only one who drives at night.\n- Wed night: Jon drives Sam's family back to 14 Alder Lane. Noor's usual 8 pm bedtime will have passed, so expect a late arrival.\n- Thu 10:00 am to 2:30 pm: turkey in Delphine's oven.\n- Thu 2:30 pm: Jon's mac and cheese goes in for 25 minutes (done about 2:55 pm).\n- Thu about 2:55 pm: Maya's pumpkin pie goes in for 45 minutes (done about 3:40 pm).\n- Thu 4:00 pm: Thanksgiving dinner at 14 Alder Lane.\n\n## Food\n\n- Turkey: Maya is vegetarian and does not eat turkey. Her family's main is Jon's mac and cheese.\n- Stuffing: Delphine's stuffing is made with pork sausage. Sam does not eat pork, and Maya is vegetarian. Make it without sausage, or keep it off their plates.\n- Peanut allergy: Theo (4) has a severe peanut allergy. Sam's family is bringing a peanut noodle salad, and its ingredients are not known. Keep it away from Theo unless the recipe is checked.\n- Celiac: Priya cannot eat gluten. The gluten-free apple pie is safe for her. Pecan pie and stuffing are not confirmed gluten-free.\n- Sugar-free dessert: Uncle Walt needs one. No one has confirmed who is making it.\n- Mushrooms: Lily (7) hates them. No dish has been confirmed mushroom-free, so check before dinner.\n\n## Watch out\n\n- The airport run now happens late at night. Confirm the drive time from Seattle airport to Alder Lane before Jon leaves.\n- Noor's 8 pm bedtime will be missed. Have the car seat installed before Wednesday evening so the trip home goes quickly.\n- The car seat must be taken from Delphine's closet before the airport run, so the 1 pm arrival must happen first.\n- The oven fits one dish at a time, so the mac and cheese and pumpkin pie must follow the turkey.\n\n## Still unknown\n\n- Hazel's Bakery address, and whether it is on the way from Delphine's.\n- How far 14 Alder Lane is from Seattle airport, and so how long the night drive takes.\n- Ingredients of the peanut noodle salad.\n- Whether the stuffing or pecan pie contains gluten.\n- Who is making a sugar-free dessert for Uncle Walt.\n- Whether any dish has mushrooms."
+ },
+ "restore": {
+  "note_put": {
+   "lines": 8,
+   "new_lines": 0,
+   "bake_seconds": 0.0,
+   "publish_seconds": 2.28,
+   "total_seconds": 2.31,
+   "published": true
+  },
+  "seconds_from_edit_to_new_plan": 20.2,
+  "plan": {
+   "id": 3,
+   "status": "done",
+   "trigger": "sam's note changed",
+   "changed": [
+    "sam"
+   ],
+   "seconds": 16.64,
+   "llm_seconds": 12.53,
+   "turns": 2,
+   "model": "claude-haiku-5-5",
+   "error": "",
+   "questions": 2
+  },
+  "steps": [
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "What does the text say?",
+    "answer": "The text says that Sam's flight lands at Seattle airport on Wednesday at 6:40 pm.",
+    "seconds": 2.27,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ba43a0ed3026657b"
+   },
+   {
+    "household": "sam",
+    "line": 2,
+    "question": "What time does Sam's flight land, and at which airport?",
+    "answer": "Sam's flight lands at Seattle airport at 6:40 pm.",
+    "seconds": 1.84,
+    "lines_used": 1,
+    "lines_total": 8,
+    "chunk": "ba43a0ed3026657b"
+   }
+  ],
+  "text": "## What changed\n\n- Sam's flight lands at Seattle airport at 6:40 pm Wednesday. The earlier plan said 9:15 pm, and I could not reproduce that time from the note line. Sam's line now gives 6:40 pm in two readings.\n- An earlier 8 pm bedtime for Noor is now a real risk. The airport run moves earlier, so the drive home may be close to her bedtime, but the length of that drive is still unknown.\n\n## Plan\n\n- Wed 1:00 pm: Maya, Jon, Lily and Theo arrive at 14 Alder Lane in their 7-seat blue minivan. Delphine can't drive this week (car in the shop until Friday).\n- Wed, after arrival: take the infant car seat from Delphine's hall closet and install it in the minivan for Noor.\n- Wed 2:00 to 5:00 pm: Maya picks up the pecan pie and gluten-free apple pie from Hazel's Bakery. She drives in daytime and does not drive after 8 pm.\n- Wed, before about 5:30 pm: Jon leaves for Seattle airport to collect Sam, Priya and Noor, who land at 6:40 pm. Jon is the only one in the family who drives at night. Leave margin for baggage and traffic.\n- Wed evening: Jon drives Sam's family back to 14 Alder Lane. Noor's 8 pm bedtime may be missed.\n- Thu 10:00 am to 2:30 pm: turkey in Delphine's oven.\n- Thu 2:30 pm: Jon's mac and cheese goes in for 25 minutes (done about 2:55 pm).\n- Thu about 2:55 pm: Maya's pumpkin pie goes in for 45 minutes (done about 3:40 pm).\n- Thu 4:00 pm: Thanksgiving dinner at 14 Alder Lane.\n\n## Food\n\n- Turkey: Maya is vegetarian and does not eat turkey. Her family's main is Jon's mac and cheese.\n- Stuffing: Delphine's stuffing is made with pork sausage. Sam does not eat pork, and Maya is vegetarian. Make it without sausage, or keep it off their plates.\n- Peanut allergy: Theo (4) has a severe peanut allergy. Sam's family is bringing a peanut noodle salad, and its ingredients are not known. Keep it away from Theo unless the recipe is checked.\n- Celiac: Priya cannot eat gluten. The gluten-free apple pie is safe for her. The pecan pie and stuffing are not confirmed gluten-free.\n- Sugar-free dessert: Uncle Walt needs one. No one has been assigned to make it.\n- Mushrooms: Lily (7) hates them. No dish has been confirmed mushroom-free, so check before dinner.\n\n## Watch out\n\n- Confirm Sam's 6:40 pm landing time with Sam before Jon leaves, since the earlier plan's 9:15 pm time did not match the note line.\n- Install the car seat before Jon leaves for the airport, so the trip home is quick.\n- The car seat must come from Delphine's closet after the 1 pm arrival, and the pies must be collected before Jon leaves.\n- The oven fits one dish at a time, so the mac and cheese and pumpkin pie must follow the turkey.\n\n## Still unknown\n\n- Hazel's Bakery address, and whether it is on the way from Delphine's.\n- How far 14 Alder Lane is from Seattle airport, and so how long the drive home takes.\n- Ingredients of the peanut noodle salad.\n- Whether the stuffing or pecan pie contains gluten.\n- Who is making a sugar-free dessert for Uncle Walt.\n- Whether any dish has mushrooms."
+ }
+}

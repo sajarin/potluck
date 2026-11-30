@@ -1,0 +1,91 @@
+{
+  "machine": {
+    "cpu_count": 8,
+    "arch": "x86_64",
+    "cuda": false,
+    "torch": "2.6.0+cpu",
+    "threads": 8
+  },
+  "checkpoint": "trained_d2l/gemma_2b_d2l/checkpoint-20000/pytorch_model.bin",
+  "trained_base": "google/gemma-2-2b-it",
+  "lora": {
+    "targets": [
+      "down_proj"
+    ],
+    "rank": 8,
+    "scaling": 45.254833995939045,
+    "layers": 26
+  },
+  "load_seconds": {
+    "load_hypernet": 60.699,
+    "load_gemma": 145.802
+  },
+  "rss_after_load_gb": 7.55,
+  "cases": [
+    {
+      "note": "The project codeword is purple walrus.",
+      "question": "What is the project codeword?",
+      "expected": "purple walrus",
+      "base_answer": "As an AI, I don't have personal projects or codes.  \n\nTo figure out a project codeword,",
+      "base_correct": false,
+      "adapter_answer": "The project codeword is purple walrus.",
+      "adapter_correct": true,
+      "bake_seconds": 10.95,
+      "base_answer_seconds": 27.53,
+      "adapter_answer_seconds": 13.39,
+      "adapter_mb": 9.58,
+      "note_tokens": 18
+    },
+    {
+      "note": "The launch city is Tromsø.",
+      "question": "What is the launch city?",
+      "expected": "Tromsø",
+      "base_answer": "Please provide me with more context!  \"Launch city\" can refer to many things. \n\nFor example, are",
+      "base_correct": false,
+      "adapter_answer": "The launch city is Tromsø.",
+      "adapter_correct": true,
+      "bake_seconds": 1.4,
+      "base_answer_seconds": 26.69,
+      "adapter_answer_seconds": 11.08,
+      "adapter_mb": 9.58,
+      "note_tokens": 16
+    },
+    {
+      "note": "The budget owner is Aunt Delphine.",
+      "question": "Who is the budget owner?",
+      "expected": "Delphine",
+      "base_answer": "Please provide me with more context!  \"Budget owner\" can refer to many different things depending on the situation.",
+      "base_correct": false,
+      "adapter_answer": "Aunt Delphine is the budget owner.",
+      "adapter_correct": true,
+      "bake_seconds": 1.35,
+      "base_answer_seconds": 27.2,
+      "adapter_answer_seconds": 11.73,
+      "adapter_mb": 9.58,
+      "note_tokens": 17
+    }
+  ],
+  "rss_after_bake_gb": 7.55,
+  "merged": [
+    {
+      "question": "What is the project codeword?",
+      "answer": "purple walrus",
+      "correct": true,
+      "seconds": 6.87
+    },
+    {
+      "question": "What is the launch city?",
+      "answer": "Tromsø.",
+      "correct": true,
+      "seconds": 6.55
+    },
+    {
+      "question": "Who is the budget owner?",
+      "answer": "Aunt Delphine is the budget owner.",
+      "correct": true,
+      "seconds": 12.5
+    }
+  ],
+  "peak_rss_gb": 7.55,
+  "total_seconds": 373.5
+}

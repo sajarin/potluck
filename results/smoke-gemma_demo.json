@@ -1,0 +1,91 @@
+{
+  "machine": {
+    "cpu_count": 8,
+    "arch": "x86_64",
+    "cuda": false,
+    "torch": "2.6.0+cpu",
+    "threads": 8
+  },
+  "checkpoint": "trained_d2l/gemma_demo/checkpoint-80000/pytorch_model.bin",
+  "trained_base": "google/gemma-2-2b-it",
+  "lora": {
+    "targets": [
+      "down_proj"
+    ],
+    "rank": 8,
+    "scaling": 45.254833995939045,
+    "layers": 26
+  },
+  "load_seconds": {
+    "load_hypernet": 56.749,
+    "load_gemma": 132.41
+  },
+  "rss_after_load_gb": 7.52,
+  "cases": [
+    {
+      "note": "The project codeword is purple walrus.",
+      "question": "What is the project codeword?",
+      "expected": "purple walrus",
+      "base_answer": "As an AI, I don't have personal projects or codes.  \n\nTo figure out a project codeword,",
+      "base_correct": false,
+      "adapter_answer": "purple walrus",
+      "adapter_correct": true,
+      "bake_seconds": 10.88,
+      "base_answer_seconds": 26.98,
+      "adapter_answer_seconds": 6.55,
+      "adapter_mb": 9.58,
+      "note_tokens": 18
+    },
+    {
+      "note": "The launch city is Tromsø.",
+      "question": "What is the launch city?",
+      "expected": "Tromsø",
+      "base_answer": "Please provide me with more context!  \"Launch city\" can refer to many things. \n\nFor example, are",
+      "base_correct": false,
+      "adapter_answer": "The launch city is Tromsø.",
+      "adapter_correct": true,
+      "bake_seconds": 1.37,
+      "base_answer_seconds": 26.57,
+      "adapter_answer_seconds": 11.25,
+      "adapter_mb": 9.58,
+      "note_tokens": 16
+    },
+    {
+      "note": "The budget owner is Aunt Delphine.",
+      "question": "Who is the budget owner?",
+      "expected": "Delphine",
+      "base_answer": "Please provide me with more context!  \"Budget owner\" can refer to many different things depending on the situation.",
+      "base_correct": false,
+      "adapter_answer": "Aunt Delphine.",
+      "adapter_correct": true,
+      "bake_seconds": 1.24,
+      "base_answer_seconds": 26.8,
+      "adapter_answer_seconds": 7.72,
+      "adapter_mb": 9.58,
+      "note_tokens": 17
+    }
+  ],
+  "rss_after_bake_gb": 7.52,
+  "merged": [
+    {
+      "question": "What is the project codeword?",
+      "answer": "The project codeword is **purple**.",
+      "correct": false,
+      "seconds": 12.49
+    },
+    {
+      "question": "What is the launch city?",
+      "answer": "The provided information does not contain the launch city.",
+      "correct": false,
+      "seconds": 14.7
+    },
+    {
+      "question": "Who is the budget owner?",
+      "answer": "The budget owner is the provided information. \nThe provided information is not enough to answer the. \nThe budget",
+      "correct": false,
+      "seconds": 26.76
+    }
+  ],
+  "peak_rss_gb": 7.52,
+  "total_seconds": 371.3
+}
